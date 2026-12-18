@@ -167,6 +167,9 @@ def test_model_extract_keeps_qualifiers():
         ("What does it cost to rent a PO Box?", "price_not_covered"),
         ("How much does shipping a parcel cost?", "price_not_covered"),
         ("Where is my shipment?", "outside_scope"),
+        ("Could you start a vacation hold for me?", "outside_scope"),
+        ("How wide is a post office box?", "box_details"),
+        ("Can I replace a stolen PO Box key?", "box_details"),
     ],
 )
 def test_scope_filters_prevent_inference(client, q, reason):

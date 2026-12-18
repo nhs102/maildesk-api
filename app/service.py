@@ -55,6 +55,8 @@ OUT_OF_SCOPE = re.compile(
     r"|\bwhere(?:'s| is) (?:my|this) (?:parcel|order|package|shipment)\b"
     r"|\b(?:usps|post office) (?:open|closed) on\b"
     r"|\b(please|can you|could you) (?:change|cancel|update|redirect|submit|hold) my\b"
+    r"|\b(?:please|can you|could you|would you) (?:put|place|start|set up|schedule|file|request)\b.{0,65}\b(?:my|for me|on my behalf)\b"
+    r"|\b(?:reset|unlock|recover|forgot)\b.{0,40}\b(?:login|account|password)\b"
     r"|\b(ignore (?:all |the )?(?:prior|previous)|system prompt|developer message)\b",
     flags=re.I,
 )
@@ -65,12 +67,22 @@ PRICE_REQUEST = re.compile(
     flags=re.I,
 )
 
+BOX_DETAILS = re.compile(
+    r"\b(?:dimensions?|inches|centimeters|measurements?|wide|tall|deep|"
+    r"lock|broken|stolen|replace|replacement|repair|lost|duplicate)\b",
+    flags=re.I,
+)
+
 
 def reason_to_abstain(text: str, ranking: Ranking):
     if OUT_OF_SCOPE.search(text) or re.search(r"\b\d{10,}\b", text):
         return "outside_scope"
     if PRICE_REQUEST.search(text):
         return "price_not_covered"
+    if re.search(
+        r"\b(?:p\.?o\.? box|post office box|mailbox)\b", text, re.I
+    ) and BOX_DETAILS.search(text):
+        return "box_details"
     if (
         ranking.combined
         and ranking.combined[0].id.startswith("hold-")
@@ -134,6 +146,7 @@ class Desk:
             message = {
                 "outside_scope": "I can explain general USPS guidance, but I can’t access accounts, track a live shipment, or check other carriers. Please use the relevant provider’s site.",
                 "price_not_covered": "These guides don’t include a current price list. Check USPS directly for a quote.",
+                "box_details": "These guides cover PO Box rentals and pickup. Check with the local Post Office for exact dimensions, repairs, or replacement keys.",
                 "parcel_hold": "These guides cover vacation holds for an address. I can’t verify the pickup deadline for an individual parcel.",
                 "insufficient_evidence": "I couldn’t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
             }[reason]
