@@ -22,7 +22,8 @@ class Encoder:
         self.tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
         self.tokenizer.enable_truncation(max_length=256)
         self.tokenizer.enable_padding()
-        self.model = session(folder / "model_quantized.onnx")
+        # Full-precision retrieval avoids CPU-specific int8 ranking flips on close scores.
+        self.model = session(folder / "model.onnx")
 
     def embed(self, texts: list[str]) -> np.ndarray:
         tokens = self.tokenizer.encode_batch(texts)

@@ -199,7 +199,7 @@ function renderReport() {
   const n = s.supported;
   $("#metrics").hidden = false;
   $("#set-note").textContent = split === "challenge"
-    ? "One new question per passage and ten unsupported requests. After the first run, scope rules changed for three requests. The rankings stayed fixed."
+    ? "One question per passage and ten unsupported requests. These regression results include changes made after the first run. See the methodology for the original results."
     : "Forty answerable questions and ten unsupported requests. These cases informed the wording, ranking weights and cutoff.";
   $("#chart-sub").textContent = "Hit@1 across " + n + " answerable questions, before any decision to decline.";
   const bars = $("#bars");
@@ -209,8 +209,8 @@ function renderReport() {
     bar(bars, label, hits + "/" + n + " · " + (100*hits/n).toFixed(1) + "%", hits/n, 0, key === "hybrid" ? "bar active" : "bar");
   }
   $("#interpretation").textContent = split === "challenge"
-    ? "MiniLM led by one question. After applying the same decision rules, hybrid search gave fewer wrong answers (4 vs. 6) and declined three more requests."
-    : "Hybrid and MiniLM tied on this set. The first three hybrid results contained the target in all 40 cases.";
+    ? "MiniLM and hybrid search tied for first place. The top three hybrid results included the target in 28 cases, compared with 27 for MiniLM."
+    : "The retriever found all 40 target passages. One correct result fell below the cosine threshold, so the API withheld that answer.";
   const counts = $("#counts");
   counts.replaceChildren();
   for (const [label, count, total] of [

@@ -12,8 +12,15 @@ from time import perf_counter
 import numpy as np
 
 from app.main import init_desk
-from app.search import MemoryIndex, corpus, fingerprint, read_index
-from app.service import reason_to_abstain
+from app.search import (
+    ENCODER_SHA256,
+    LEXICAL_WEIGHT,
+    MemoryIndex,
+    corpus,
+    fingerprint,
+    read_index,
+)
+from app.service import MIN_COSINE, reason_to_abstain
 
 HERE = Path(__file__).resolve().parent
 SETS = {"dev": "questions.json", "challenge": "challenge.json"}
@@ -87,6 +94,9 @@ def evaluate(backend, split="dev"):
     counts = Counter(r["method"] for r in rows)
     report = {
         "split": split,
+        "encoder_sha256": ENCODER_SHA256,
+        "lexical_weight": LEXICAL_WEIGHT,
+        "min_cosine": MIN_COSINE,
         "backend": backend,
         "questions": len(questions),
         "supported": len(known),
@@ -145,7 +155,15 @@ if __name__ == "__main__":
         args.out.write_text(json.dumps(result, indent=2) + "\n")
     if args.compare:
         expected = json.loads(args.compare.read_text())
-        for key in ("corpus_sha256", "split", "retrieval", "correct_decisions"):
+        for key in (
+            "corpus_sha256",
+            "encoder_sha256",
+            "lexical_weight",
+            "min_cosine",
+            "split",
+            "retrieval",
+            "correct_decisions",
+        ):
             if result["summary"][key] != expected["summary"][key]:
                 raise SystemExit(
                     f"Changed {key} on {args.split}. Review the generated report."
@@ -154,6 +172,7 @@ if __name__ == "__main__":
             for field in (
                 "question",
                 "expected",
+                "hybrid",
                 "citation",
                 "reason",
                 "vector_decision",

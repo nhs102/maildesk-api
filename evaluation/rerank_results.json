@@ -1,17 +1,11 @@
 {
   "dev": {
     "supported": 40,
-    "hybrid_hits": 39,
+    "hybrid_hits": 40,
     "reranked_hits": 39,
-    "gains": 1,
+    "gains": 0,
     "losses": 1,
     "changes": [
-      {
-        "question": "I am staying with my aunt for four months. Can letters follow me and then go back to normal?",
-        "expected": "temp-move",
-        "before": "start",
-        "after": "temp-move"
-      },
       {
         "question": "Can I file an address change for my mother online?",
         "expected": "verification",
@@ -22,15 +16,15 @@
   },
   "challenge": {
     "supported": 30,
-    "hybrid_hits": 23,
+    "hybrid_hits": 25,
     "reranked_hits": 22,
-    "gains": 2,
-    "losses": 3,
+    "gains": 1,
+    "losses": 4,
     "changes": [
       {
         "question": "I'm leaving the States to live overseas. Where can I put in my new address?",
         "expected": "verification",
-        "before": "temp-move",
+        "before": "notify",
         "after": "verification"
       },
       {
@@ -40,15 +34,15 @@
         "after": "temp-move"
       },
       {
-        "question": "Our trip is two months away. Can I request a hold on our mail already?",
-        "expected": "hold-schedule",
-        "before": "hold-length",
-        "after": "hold-schedule"
-      },
-      {
         "question": "Could I lease a post office box for a single quarter instead of a whole year?",
         "expected": "box-terms",
         "before": "box-terms",
+        "after": "box-keys"
+      },
+      {
+        "question": "A shoebox won't go through my tiny rented mailbox slot. How would I collect it?",
+        "expected": "box-large",
+        "before": "box-large",
         "after": "box-keys"
       },
       {
@@ -56,6 +50,12 @@
         "expected": "intercept-cost",
         "before": "intercept-cost",
         "after": "intercept"
+      },
+      {
+        "question": "My parcel is sealed and the postage is paid. Can the mail carrier take it from my front door?",
+        "expected": "pickup",
+        "before": "redirect",
+        "after": "weigh"
       }
     ]
   }

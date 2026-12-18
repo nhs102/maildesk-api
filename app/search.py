@@ -11,8 +11,11 @@ from typing import Protocol
 
 import numpy as np
 
+from scripts.download_models import MODELS
+
 DATA = Path(__file__).resolve().parents[1] / "data"
-LEXICAL_WEIGHT = 0.15
+LEXICAL_WEIGHT = 0.05
+ENCODER_SHA256 = MODELS["all-MiniLM-L6-v2"][1]["onnx/model.onnx"]
 STOP_WORDS = frozenset(
     """
 a an are as at be by can could did do does for from has have how i if in is it may me
@@ -96,7 +99,10 @@ class MemoryIndex:
 
 def read_index(articles):
     with np.load(DATA / "index.npz", allow_pickle=False) as index:
-        if str(index["fingerprint"]) != fingerprint(articles):
+        if (
+            str(index["fingerprint"]) != fingerprint(articles)
+            or str(index.get("encoder_sha256", "")) != ENCODER_SHA256
+        ):
             raise RuntimeError("Stale index. Run python -m scripts.build_index")
         vectors = index["vectors"]
     if vectors.shape != (len(articles), 384) or not np.isfinite(vectors).all():
