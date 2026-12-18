@@ -26,6 +26,8 @@ class RetrievalTrace(BaseModel):
     """Public passage scores from this request. Similarity is not a probability."""
 
     candidates: list[Candidate]
+    bm25_first: str | None
+    vector_first: str | None
     min_cosine: float = MIN_COSINE
     max_lexical_bonus: float = LEXICAL_WEIGHT
     generator_called: bool
@@ -140,7 +142,10 @@ class Desk:
         trace = None
         if explain:
             trace = RetrievalTrace(
-                candidates=list(ranking.candidates), generator_called=reason is None
+                candidates=list(ranking.candidates),
+                generator_called=reason is None,
+                bm25_first=ranking.lexical[0].title if ranking.lexical else None,
+                vector_first=ranking.dense[0].title if ranking.dense else None,
             )
         if reason:
             message = {

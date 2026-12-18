@@ -27,3 +27,12 @@ def test_real_pipeline(backend):
             "/answer", json={"question": "How do I make a chocolate cake?"}
         ).json()
         assert body["status"] == "abstained" and not body["sources"]
+        trace = client.post(
+            "/answer?explain=true", json={"question": "How do I forward my mail?"}
+        ).json()
+        assert (
+            trace["trace"]["candidates"][0]["id"]
+            == trace["sources"][0]["id"]
+            == "start"
+        )
+        assert trace["trace"]["generator_called"] is True

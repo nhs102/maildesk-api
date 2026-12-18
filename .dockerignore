@@ -2,6 +2,11 @@
 !app/
 !app/*.py
 !app/*.html
+!app/assets/
+!app/assets/*.css
+!app/assets/*.js
+!evaluation/
+!evaluation/*results.json
 !scripts/
 !scripts/download_models.py
 !data/

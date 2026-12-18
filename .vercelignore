@@ -3,8 +3,9 @@
 .venv/
 .env*
 .git/
+docs/
 tests/
-evaluation/
+evaluation/*.py
 __pycache__/
 **/__pycache__/
 .pytest_cache/

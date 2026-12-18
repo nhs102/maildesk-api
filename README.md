@@ -1,62 +1,90 @@
 # Maildesk
 
 [![Maildesk CI](https://github.com/nhs102/maildesk-api/actions/workflows/ci.yml/badge.svg)](https://github.com/nhs102/maildesk-api/actions/workflows/ci.yml)
+[**Try the demo**](https://maildesk-api.vercel.app/) · [Replay the evaluation](https://maildesk-api.vercel.app/#evaluation) · [Swagger UI](https://maildesk-api.vercel.app/docs)
 
-[Live demo](https://maildesk-api.vercel.app/) · [Interactive API docs](https://maildesk-api.vercel.app/docs) · [Evaluation](#evaluation) · [CI runs](https://github.com/nhs102/maildesk-api/actions)
+Maildesk is a FastAPI service that answers questions about U.S. mail using 30 hand-written summaries of 10 public USPS guides. It shows the source, exposes how each passage ranked and declines questions it cannot support.
 
-A FastAPI support API for people moving homes, pausing mail, or shipping packages in the United States. Ask a question in English and get a short answer, a source link, and a signal when the available evidence is weak. This is an independent portfolio demo. It cannot access a postal account or track a parcel.
+**How often should a support system answer?** On 40 challenge questions, hybrid search returned four incorrect sources and declined 14 requests. Vector search with the same rules returned six incorrect sources and declined 11 requests. Both made 32 correct decisions. The demo uses hybrid search because a wrong recommendation is more costly here than a missed answer.
 
-## Try it
+[![Maildesk answering a vacation hold question with the source, the three ranked passages and an extracted duration](docs/maildesk.png)](https://maildesk-api.vercel.app/)
 
-Pick an example in the [live demo](https://maildesk-api.vercel.app/) or send a request directly. The first request can take a few seconds while the models load.
+## Try it in a minute
+
+1. Ask **How long can USPS hold my mail?** Look for the highlighted duration and the [USPS source](https://www.usps.com/manage/hold-mail.htm).
+2. Ask **How much does a PO Box cost?** The retrieval scores look strong, but the indexed guides contain no current prices. The API skips generation.
+3. Open [Evaluation](https://maildesk-api.vercel.app/#evaluation) and replay a missed case. Compare the expected source with the live decision and expand the API response.
 
 ```sh
-curl -sS https://maildesk-api.vercel.app/answer \
+curl -fsS 'https://maildesk-api.vercel.app/answer?explain=true' \
   -H 'Content-Type: application/json' \
   -d '{"question":"How long can USPS hold my mail?"}'
 ```
 
-The expected answer describes the 3 to 30 day hold and links to the [USPS Hold Mail guide](https://www.usps.com/manage/hold-mail.htm). Try “How do I make a chocolate cake?” to see an abstention. Omit names, addresses and tracking numbers.
-
-## Design
-
-1. **Index.** Thirty short, manually written passages summarize ten public [USPS guides](data/articles.json). Each record includes a stable topic ID, title, passage and original URL. A pinned MiniLM encoder embeds titles and passages into 384 dimensions. A fingerprint prevents serving a stale index after text changes.
-2. **Retrieve.** Compare BM25 with exact cosine search. For the live ranking, add a small normalized lexical bonus (up to 0.10) to cosine similarity. Below a raw cosine score of 0.47, or for known unsupported intents such as live tracking, return `abstained`. This heuristic can still miss out-of-scope requests.
-3. **Generate and verify.** A local FLAN-T5 model generates a candidate short answer from the retrieved context. The API highlights the generated span only if it matches the evidence and passes length and numeric checks. It always includes the curated passage to preserve qualifications. Unverified output triggers `evidence_fallback`. This is extractive RAG. A model outage returns HTTP 503.
-4. **Serve.** The Docker and local profiles start an ephemeral PostgreSQL instance with pgvector. The serverless profile uses the same bundled vectors in NumPy. CI compares both sets of cosine scores for all 50 queries within absolute tolerance 0.00001. No external inference API or persistent database is required.
-
-`GET /health` runs a vector probe. The application logs request IDs, HTTP status, latency, backend and response mode, omitting prompt text. Responses include `X-Request-ID` and `Server-Timing`. The API limits input length and concurrent inference per process. A busy worker returns 429.
+The optional `explain` flag adds the top three passages, score components, individual retriever choices and generation status. The initial request can take a few seconds to load the models. Ask general questions in English and omit personal details. This independent project cannot track parcels or change postal accounts.
 
 ## Evaluation
 
-[Question labels](evaluation/questions.json) · [Per-question results](evaluation/results.json) · [Scoring code](evaluation/run.py)
+The [development set](evaluation/questions.json) informed passage wording, plural normalization, the lexical weight and the cutoff. The [challenge set](evaluation/challenge.json) adds one question per passage and ten unsupported requests. Both sets are synthetic. The challenge questions were written after [freezing retrieval](https://github.com/nhs102/maildesk-api/commit/874ba7b). Three scope failures prompted [a later policy change](https://github.com/nhs102/maildesk-api/commit/b640f12). The revised decision counts are regression results on these specific questions.
 
-This is a synthetic development set of 40 answerable and 10 unsupported questions written against the same corpus. Thresholds and guardrails were inspected during development. The results describe this set only. Each question has one target article ID or a null label.
+### Finding the right passage
 
-| Retrieval on 40 supported questions | Hit@1 | Hit@3 |
+Hit@1 counts the times the first result matched the labeled passage, before applying the decision rules. Hit@3 allows a match in any of the first three. Only answerable questions enter these denominators.
+
+| Retrieval method | Development Hit@1 | Challenge Hit@1 | Challenge Hit@3 |
+| --- | ---: | ---: | ---: |
+| BM25 | 33/40 (82.5%) | 16/30 (53.3%) | 22/30 (73.3%) |
+| MiniLM cosine | 39/40 (97.5%) | 24/30 (80.0%) | 28/30 (93.3%) |
+| **Hybrid, deployed** | **39/40 (97.5%)** | **23/30 (76.7%)** | **28/30 (93.3%)** |
+| Cross-encoder on the top three | 39/40 (97.5%) | 22/30 (73.3%) | 28/30 (93.3%) |
+
+The [offline reranker](evaluation/rerank.py) jointly scored each question and its three hybrid candidates. It fixed two challenge results and introduced three errors, so it stays out of the deployed function. [Inspect every ranking change](evaluation/rerank_results.json).
+
+### Choosing whether to answer
+
+| Deployed hybrid pipeline | Development | Challenge |
 | --- | ---: | ---: |
-| BM25 | 28/40 (70.0%) | 35/40 (87.5%) |
-| MiniLM cosine | 37/40 (92.5%) | 40/40 (100%) |
-| Hybrid | 37/40 (92.5%) | 40/40 (100%) |
+| Correct citations among answers | 39/39 | 22/26 |
+| Answered among supported requests | 39/40 | 26/30 |
+| Declined among unsupported requests | 10/10 | 10/10 |
+| Correct source or correct refusal | 49/50 | 32/40 |
 
-The hybrid pipeline produced **36 correct citations in 39 answered requests** (92.3% citation precision). It answered 39 of 40 supported questions and abstained on all 10 unsupported ones. A citation counts when both article ID and URL match the label. This measure evaluates source selection. Answer helpfulness requires separate human review.
+A correct citation requires the labeled passage ID and corresponding URL. A correct refusal requires a null label. These metrics measure source selection and coverage. Assessing how helpful an answer is requires a separate human review.
 
-Replaying the same 50 questions against the Vercel deployment reproduced every citation and abstention from the PostgreSQL run, including the four errors. The deployment check also verifies each answer and source against the indexed passage.
+- **What changed.** The [first challenge run](https://github.com/nhs102/maildesk-api/blob/02bb2f7/evaluation/challenge_results.json) declined 7/10 unsupported requests. The system retrieved related text for box dimensions, replacement keys and a request to place a hold. Expanding scope checks caught all three without changing retrieval.
+- **What still fails.** Of the eight remaining misses, four selected the wrong passage and four declined a supported request. For example, the API confused booking a hold two months ahead with the duration of the hold. It also declined a question about arranging pickup for a prepaid parcel. The next experiment would ask a clarifying question when two plausible passages cover different intents.
+- **Inspect the evidence.** [Development report](evaluation/results.json) · [Challenge report](evaluation/challenge_results.json) · [Scoring code](evaluation/run.py). The reports also record the vector-only decision for each question with identical scope rules and cosine cutoff.
 
-On the reference machine, 11 answers included a verified model span and 28 used the full evidence fallback. Warm, single-request in-process latency was 19.5 ms median and 88 ms p95, excluding startup and network time. Inference and latency vary across machines.
+## How a request works
 
-**Failure analysis.** The system confused a bank notification with address verification, an advance booking with the length of a hold, and search updates with opening a missing mail search. It abstained on an indirect description of a temporary move. The next experiment would test a reranker on new held-out questions, since the correct topic was in the first three hits for every supported query.
+```mermaid
+flowchart LR
+  Q[English question] --> A[FastAPI]
+  A --> K[BM25]
+  A --> V[MiniLM cosine]
+  K --> H[Hybrid ranking]
+  V --> H
+  H --> P{Scope and similarity}
+  P -->|Decline| R[Reason and no citation]
+  P -->|Accept| T[FLAN-T5 extracts a span]
+  T --> G{Verbatim and complete?}
+  G -->|Yes| S[Highlighted passage and link]
+  G -->|No| F[Full passage and link]
+```
 
-## Run with Docker
+- **Retrieval.** [MiniLM](app/models.py) embeds each title and passage into 384 dimensions. The [retriever](app/search.py) adds a normalized BM25 bonus of up to 0.15 to cosine similarity. A high keyword score cannot bypass the raw cosine threshold of 0.47. Ranking scores are uncalibrated.
+- **Extractive RAG.** [FLAN-T5](app/models.py) proposes a highlight. [Validation](app/service.py) checks for a unique text match, preserved numbers and sentence boundaries for non-numeric highlights. The response always retains the curated passage when answering. In the saved runs, 7 of 65 answers included an accepted highlight. The other 58 used the passage alone.
+- **Storage.** Docker and local development start an ephemeral PostgreSQL database with pgvector. Vercel performs exact cosine search in NumPy over the same bundled vectors. CI compares both sets of scores for all 90 queries to within an absolute tolerance of 0.00001. At 30 passages, an exhaustive scan is inexpensive and deterministic.
+- **Operations.** `GET /health` performs a vector lookup. `GET /benchmark` returns published cases without invoking either model. The API logs timing and request IDs while omitting prompts. It limits input to 400 characters and concurrency to two inference requests per process. Busy workers return 429. Model failures return 503.
+
+## Run locally
 
 ```sh
 docker build -t maildesk .
 docker run --rm -p 127.0.0.1:8000:8000 maildesk
 ```
 
-Open [the local demo](http://localhost:8000/) or [Swagger UI](http://localhost:8000/docs).
-
-## Run with Python 3.12
+Or use Python 3.12 in a virtual environment.
 
 ```sh
 python3.12 -m venv .venv
@@ -66,31 +94,23 @@ python scripts/download_models.py
 python -m uvicorn app.main:app --no-access-log
 ```
 
-Set `INDEX_BACKEND=memory` for the serverless profile. Model files are downloaded once (about 120 MB) and checked against pinned SHA-256 hashes. The small index is already bundled. After editing the passages, rebuild it with `python -m scripts.build_index`.
+Open the [local demo](http://127.0.0.1:8000/) or [API docs](http://127.0.0.1:8000/docs). Set `INDEX_BACKEND=memory` to use the serverless profile. The model download is about 120 MB. No inference API key is required. After editing [the corpus](data/articles.json), run `python -m scripts.build_index` to update the bundled index.
 
-## Test and reproduce
+## Reproduce the results
 
 ```sh
-python -m pytest tests/test_api.py -q
 RUN_INTEGRATION=1 python -m pytest -q
-python -m evaluation.run --out report.json
-python -m evaluation.run --backend memory
+python -m evaluation.run --compare evaluation/results.json
+python -m evaluation.run --split challenge --compare evaluation/challenge_results.json
+python -m evaluation.rerank
 ```
 
-The unit tests use local doubles. The integration tests require downloaded weights and exercise both backends. On pushes to main and pull requests, GitHub Actions runs lint, tests, the evaluation and a Docker smoke test. The evaluation job fails below 40 correct source or abstention decisions across the 50 cases.
+The optional final command downloads a separate 23 MB model. The [CI workflow](.github/workflows/ci.yml) runs lint, 30 unit and API tests, two integration tests, both evaluations and a Docker smoke test. It checks metrics and per-question decisions against the saved reports. Latency and model highlights can vary by machine.
 
-## Verify a deployment
+To replay both sets on your own running service, run `python -m evaluation.verify_deployment http://127.0.0.1:8000`. This sends 90 sequential POST requests, checks citations and source text and compares the ranked passage IDs, refusal reasons and decisions against the reports.
 
-The [Vercel configuration](vercel.json) points to the FastAPI app and bundles the index. The model download script checks each file against its pinned hash. Vercel uses the in-memory index and runs inference on the CPU. No API keys are needed.
+## Sources and model files
 
-From the repository root, use Python 3.12 with `httpx` installed to replay the 50 synthetic questions against your own deployment. This check makes one readiness request and 50 sequential POST requests. It exits with an error if the selected sources or abstentions differ from the saved report.
-
-```sh
-python -m evaluation.verify_deployment https://maildesk-api.vercel.app
-```
-
-## Dependencies and sources
-
-- [MiniLM ONNX](https://huggingface.co/Xenova/all-MiniLM-L6-v2) and [FLAN-T5 small ONNX](https://huggingface.co/Xenova/flan-t5-small), Apache 2.0. [Pinned revisions and file hashes](scripts/download_models.py).
-- [PostgreSQL](https://www.postgresql.org/), [pgvector](https://github.com/pgvector/pgvector), and [pgserver](https://pypi.org/project/pgserver/).
-- Guidance can change. Consult the linked postal service page before acting. The corpus contains original summaries, with no employer data or customer records.
+- [USPS guide summaries and links](data/articles.json). This demo includes only public information and synthetic questions. Consult the original guides for current instructions.
+- [MiniLM ONNX](https://huggingface.co/Xenova/all-MiniLM-L6-v2) and [FLAN-T5 small ONNX](https://huggingface.co/Xenova/flan-t5-small). [Pinned revisions and SHA-256 checks](scripts/download_models.py).
+- [MS MARCO MiniLM cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) and its [ONNX conversion](https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2) for the offline experiment.

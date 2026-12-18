@@ -141,6 +141,33 @@ def test_front_door(client):
     assert "Maildesk" in api.get("/").text
     assert "/answer" in api.get("/openapi.json").json()["paths"]
     assert api.get("/docs").status_code == 200
+    assert "text/css" in api.get("/assets/style.css").headers["content-type"]
+    assert "javascript" in api.get("/assets/demo.js").headers["content-type"]
+
+
+@pytest.mark.parametrize("split,expected_count", [("dev", 50), ("challenge", 40)])
+def test_replay_totals_match_labels_without_inference(client, split, expected_count):
+    api, retriever, generator = client
+    response = api.get("/benchmark").json()
+    report = response["reports"][split]
+    rows, summary = report["cases"], report["summary"]
+    assert len(rows) == expected_count == summary["questions"]
+    assert len({q["question"] for q in rows}) == expected_count
+    assert all(
+        row["expected"] in response["titles"] or row["expected"] is None for row in rows
+    )
+    assert (
+        sum(r["citation"] == r["expected"] for r in rows)
+        == summary["correct_decisions"]
+    )
+    assert sum(r["citation"] is not None for r in rows) == summary["answered"]
+    assert (
+        summary["correct_citations"] + summary["correct_abstentions"]
+        == summary["correct_decisions"]
+    )
+    assert 0 <= report["reranked_hits"] <= summary["supported"]
+    retriever.search.assert_not_called()
+    generator.generate.assert_not_called()
 
 
 def test_model_extract_keeps_qualifiers():

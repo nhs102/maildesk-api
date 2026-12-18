@@ -4,6 +4,7 @@ import argparse
 import json
 from collections import Counter
 from contextlib import ExitStack
+from dataclasses import replace
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -12,6 +13,7 @@ import numpy as np
 
 from app.main import init_desk
 from app.search import MemoryIndex, corpus, fingerprint, read_index
+from app.service import reason_to_abstain
 
 HERE = Path(__file__).resolve().parent
 SETS = {"dev": "questions.json", "challenge": "challenge.json"}
@@ -44,11 +46,17 @@ def evaluate(backend, split="dev"):
             ranking = desk.search.search(question)
             response = desk.answer(question, ranking)
             ms = 1000 * (perf_counter() - start)
+            # Hold the scope rules and cutoff fixed when comparing source decisions.
+            vector = desk.search.encoder.embed([question])[0]
+            scores = desk.search.index.scores(vector)
             if backend == "postgres":
-                vector = desk.search.encoder.embed([question])[0]
-                np.testing.assert_allclose(
-                    desk.search.index.scores(vector), mirror.scores(vector), atol=1e-5
-                )
+                np.testing.assert_allclose(scores, mirror.scores(vector), atol=1e-5)
+            dense = replace(
+                ranking, combined=ranking.dense, confidence=float(scores.max())
+            )
+            dense_id = (
+                None if reason_to_abstain(question, dense) else dense.combined[0].id
+            )
             citation = response.sources[0] if response.sources else None
             hit = (
                 citation is not None
@@ -63,6 +71,7 @@ def evaluate(backend, split="dev"):
                     "hybrid": [a.id for a in ranking.combined],
                     "cosine": round(ranking.confidence, 4),
                     "citation": citation.id if citation else None,
+                    "vector_decision": dense_id,
                     "method": response.method,
                     "reason": response.reason,
                     "correct_citation": hit if citation else None,
@@ -84,6 +93,16 @@ def evaluate(backend, split="dev"):
         "answered": len(answered),
         "correct_citations": sum(r["correct_citation"] for r in answered),
         "correct_abstentions": sum(not r["citation"] for r in unknown),
+        "vector_with_same_rules": {
+            "answered": sum(r["vector_decision"] is not None for r in rows),
+            "correct_sources": sum(
+                r["vector_decision"] == r["expected"] for r in known
+            ),
+            "correct_decisions": sum(
+                r["vector_decision"] == r["expected"] for r in rows
+            ),
+            "correct_abstentions": sum(r["vector_decision"] is None for r in unknown),
+        },
         "corpus_sha256": fingerprint(articles),
         "parity_queries": len(rows) if backend == "postgres" else None,
         "retrieval": {
@@ -114,10 +133,32 @@ if __name__ == "__main__":
     p.add_argument("--backend", choices=["postgres", "memory"], default="postgres")
     p.add_argument("--split", choices=SETS, default="dev")
     p.add_argument("--out", type=Path)
+    p.add_argument(
+        "--compare",
+        type=Path,
+        help="Verify the saved retrieval metrics and source decisions",
+    )
     args = p.parse_args()
     result = evaluate(args.backend, args.split)
     print(json.dumps(result["summary"], indent=2))
     if args.out:
         args.out.write_text(json.dumps(result, indent=2) + "\n")
+    if args.compare:
+        expected = json.loads(args.compare.read_text())
+        for key in ("corpus_sha256", "split", "retrieval", "correct_decisions"):
+            if result["summary"][key] != expected["summary"][key]:
+                raise SystemExit(
+                    f"Changed {key} on {args.split}. Review the generated report."
+                )
+        for current, saved in zip(result["results"], expected["results"], strict=True):
+            for field in (
+                "question",
+                "expected",
+                "citation",
+                "reason",
+                "vector_decision",
+            ):
+                if current[field] != saved[field]:
+                    raise SystemExit(f"Changed {field} for {current['question']}")
     if args.split == "dev" and result["summary"]["correct_decisions"] < 40:
         raise SystemExit("Less than 40 of 50 expected citation/abstention decisions")

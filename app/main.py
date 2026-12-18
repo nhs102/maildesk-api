@@ -11,6 +11,7 @@ from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from .models import Encoder, Generator
 from .search import MemoryIndex, Retriever, corpus, read_index
@@ -71,6 +72,11 @@ def create_app(backend=None, engine=None):
         lifespan=lifespan,
         description="Independent English-language Q&A demo based on public USPS guidance. Ask general questions only. Omit personal information and tracking numbers.",
     )
+    app.mount(
+        "/assets",
+        StaticFiles(directory=Path(__file__).with_name("assets")),
+        name="assets",
+    )
 
     @app.middleware("http")
     async def request_metrics(request: Request, call_next):
@@ -116,6 +122,29 @@ def create_app(backend=None, engine=None):
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def home():
         return Path(__file__).with_name("index.html").read_text(encoding="utf-8")
+
+    @app.get("/benchmark")
+    def benchmark():
+        """Published synthetic evaluations, including mismatches for replay."""
+        directory = Path(__file__).resolve().parents[1] / "evaluation"
+        rerank = json.loads((directory / "rerank_results.json").read_text())
+        reports = {}
+        for filename in ("results.json", "challenge_results.json"):
+            report = json.loads((directory / filename).read_text())
+            summary = report["summary"]
+            key = summary["split"]
+            reports[key] = {
+                "summary": summary,
+                "reranked_hits": rerank[key]["reranked_hits"],
+                "cases": [
+                    {
+                        field: row[field]
+                        for field in ("question", "expected", "citation")
+                    }
+                    for row in report["results"]
+                ],
+            }
+        return {"titles": {a.id: a.title for a in corpus()}, "reports": reports}
 
     @app.get("/health")
     def health():

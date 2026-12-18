@@ -30,15 +30,20 @@ def check_response(body, articles):
     return source["id"]
 
 
-def verify(base_url):
+def verify(base_url, split):
     articles = {
         row["id"]: row
         for row in json.loads((HERE.parent / "data/articles.json").read_text())
     }
-    cases = json.loads((HERE / "questions.json").read_text())
+    labels, report = (
+        ("questions.json", "results.json")
+        if split == "dev"
+        else ("challenge.json", "challenge_results.json")
+    )
+    cases = json.loads((HERE / labels).read_text())
     baseline = {
-        row["question"]: row["citation"]
-        for row in json.loads((HERE / "results.json").read_text())["results"]
+        row["question"]: row
+        for row in json.loads((HERE / report).read_text())["results"]
     }
     scores = Counter()
     changes = []
@@ -46,12 +51,27 @@ def verify(base_url):
         health = client.get("/health").raise_for_status().json()
         if health["status"] != "ok" or health["articles"] != len(articles):
             raise ValueError(f"Unexpected readiness response: {health}")
+        published = client.get("/benchmark").raise_for_status().json()["reports"][split]
+        if published["cases"] != [
+            {**case, "citation": baseline[case["question"]]["citation"]}
+            for case in cases
+        ]:
+            raise ValueError("Deployment is serving a different benchmark")
         for case in cases:
             question = case["question"]
-            response = client.post("/answer", json={"question": question})
+            response = client.post("/answer?explain=true", json={"question": question})
             body = response.raise_for_status().json()
             cited = check_response(body, articles)
-            if cited != baseline[question]:
+            saved = baseline[question]
+            trace = body["trace"]
+            if trace["generator_called"] != bool(cited):
+                raise ValueError("Unexpected generation path")
+            ranked = [hit["id"] for hit in trace["candidates"] if hit["score"] > 0]
+            if (
+                cited != saved["citation"]
+                or body["reason"] != saved["reason"]
+                or ranked != saved["hybrid"]
+            ):
                 changes.append(question)
             scores["answered"] += cited is not None
             scores["correct_citations"] += (
@@ -66,6 +86,7 @@ def verify(base_url):
         json.dumps(
             {
                 "index": health["index"],
+                "split": split,
                 "queries": len(cases),
                 **scores,
                 "changed_decisions": changes,
@@ -80,4 +101,7 @@ def verify(base_url):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base_url", help="Base URL of a Maildesk instance you control")
-    verify(parser.parse_args().base_url)
+    parser.add_argument("--split", choices=["dev", "challenge", "both"], default="both")
+    args = parser.parse_args()
+    for key in ["dev", "challenge"] if args.split == "both" else [args.split]:
+        verify(args.base_url, key)

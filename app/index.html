@@ -1,99 +1,153 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maildesk · U.S. mail questions</title>
-<meta name="description" content="Ask a general question about moving, deliveries or shipping. Explore a FastAPI retrieval demo with citations.">
-<style>
-*{box-sizing:border-box}
-:root{font:16px/1.55 system-ui,sans-serif;color:#152f46;background:#f6f5ef;--blue:#154f74;--rust:#ae3d24;--rule:#c8d1d2}
-body{margin:0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-header{border-bottom:1px solid var(--rule);padding:22px 0}
-.wrap{max-width:970px;width:89%;margin:auto}
-a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
-nav{display:flex;gap:22px;font-size:.88rem}
-.logo{display:flex;gap:10px;align-items:center;font-weight:750;font-size:1.25rem;letter-spacing:-.045em}
-.mark{display:inline-grid;align-content:center;justify-items:end;gap:3px;width:34px;transform:skew(-24deg)}
-.mark i{height:5px;width:100%;background:var(--rust)}.mark i+i{width:78%}.mark i+i+i{width:55%}
-main{max-width:730px;margin:clamp(40px,8vh,84px) auto}
-h1{margin:0;font:normal clamp(2.6rem,6.3vw,4.5rem)/1.05 Georgia,serif;letter-spacing:-.05em}
-.sub{color:#465c6b;margin:15px 0 28px;font-size:1.04rem}
-form{border:1px solid #a3b4bd;background:white;border-radius:14px;padding:20px;box-shadow:0 3px 0 #162c4111}
-form:focus-within{outline:2px solid #2b658a;outline-offset:2px}
-textarea{display:block;border:0;resize:vertical;color:inherit;font:inherit;font-size:1.17rem;background:transparent;outline:none;width:100%;min-height:76px}
-textarea::placeholder{color:#6a7882}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:14px}
-small,footer{color:#536571;font-size:.81rem}
-button{font:inherit;cursor:pointer;color:inherit}
-button:disabled{opacity:.55;cursor:progress}
-#ask{flex:none;background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 18px;font-weight:600}
-#ask:hover{background:#0c3954}
-#result{border-left:3px solid var(--rust);padding:0 0 0 20px;margin:30px 0;outline:none}
-#result p{margin:7px 0 10px;font-size:1.14rem;line-height:1.65}
-mark{background:#fbdfaa;color:inherit}
-h2{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;color:var(--rust);margin:0}
-section{margin:35px 0 0}
-.examples h2{margin-bottom:12px}
-.examples button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:13px 0;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--rule)}
-.examples button::after{content:'↗';color:var(--blue)}
-.examples button:hover{color:var(--rust)}
-footer{padding:18px 0 30px;border-top:1px solid var(--rule);flex-wrap:wrap}
-@media(max-width:530px){main{margin:32px auto}form{padding:14px}small{font-size:.75rem}#ask{padding:10px 14px}nav{gap:13px}.sub{font-size:.96rem}footer{gap:5px}textarea{font-size:1.02rem}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Maildesk · Postal support with source citations</title>
+  <meta name="description" content="Ask about U.S. mail, inspect the retrieval scores and replay a 90-question evaluation of an extractive RAG API. A project by Shawn Nam.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23192f49' rx='7'/%3E%3Cpath d='M6 10H30V26H6Z' fill='white'/%3E%3Cpath d='M5 10L18 20L31 10' fill='none' stroke='%23bb492e' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/demo.js"></script>
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Maildesk</div>
-<nav><a href="/docs">API docs</a><a href="https://github.com/nhs102/maildesk-api">GitHub</a></nav></header>
-<main>
-<h1>Ask about U.S. mail</h1>
-<p class="sub">Get an answer with a source from public USPS guides on moving, deliveries and shipping.</p>
-<form>
-<textarea id="question" aria-label="Your question in English" maxlength="400" minlength="4" rows="3" required placeholder="How long can USPS hold my mail while I’m away?"></textarea>
-<div class="controls"><small>Leave out addresses, tracking numbers and other personal details.</small><button id="ask">Ask &nbsp; →</button></div>
-</form>
-<section id="result" aria-live="polite" tabindex="-1" hidden><h2></h2><p></p><a target="_blank" rel="noopener noreferrer" hidden></a></section>
-<section class="examples"><h2>Try a question</h2>
-<button>How long can USPS hold my mail?</button>
-<button>What happens if a package is too big for my PO Box?</button>
-<button>Can I print a shipping label without a printer?</button>
-</section>
-</main>
-<footer><span>Independent portfolio demo by Shawn Nam. No affiliation with USPS.</span><a href="https://github.com/nhs102/maildesk-api#evaluation">Evaluation results</a></footer>
+  <header>
+    <a href="#ask" class="brand" aria-label="Maildesk home">
+      <svg viewBox="0 0 54 36" width="48" height="32" aria-hidden="true">
+        <path d="M2 11h19M6 18h15M11 25h11" stroke="var(--red)" stroke-width="3.3"/>
+        <path d="M19 5h34l-5 26H14z" fill="var(--ink)"/>
+        <path d="m18 7 15 13L53 7" stroke="var(--paper)" fill="none" stroke-width="2.6"/>
+      </svg>Maildesk
+    </a>
+    <nav aria-label="Sections">
+      <a href="#ask" id="ask-link" aria-current="page">Ask</a>
+      <a href="#evaluation" id="eval-link">Evaluation</a>
+    </nav>
+    <div class="links">
+      <a href="/docs">API docs <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/nhs102/maildesk-api">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1 tabindex="-1"><span id="headline">Ask about U.S. mail</span><em>.</em></h1>
+        <p id="subtitle">Get a sourced answer and see how Maildesk chose it.</p>
+      </div>
+      <svg class="postmark" viewBox="0 0 235 130" aria-hidden="true">
+        <g transform="rotate(9 183 62)">
+          <path id="stamp" d="M145 9h76v102h-76z" fill="#bb482f" stroke="var(--paper)" stroke-dasharray="3.5 4.5" stroke-width="5"/>
+          <path d="M153 17h60v86h-60z" stroke="#ffead5" fill="none"/>
+          <g fill="#fff4da">
+            <circle cx="199" cy="35" r="8"/>
+            <path d="m166 77 6-30h8l6 30zM169 46v-3h14v3zM171 41v-7h10v7zM168 32l8-7 8 7z"/>
+            <path d="m157 77 12-4 17 2 22 7-17 1-34-1zM157 85h36v1h-36zM181 89h28v1h-28z"/>
+          </g>
+          <path d="m170 56 11-3 1 6-13 3zM168 68l15-4 1 6-17 4z" fill="#bb482f"/>
+          <text x="183" y="99" fill="#fff4da" font-family="monospace" font-size="7.4" text-anchor="middle" letter-spacing="1.5">AIR MAIL</text>
+        </g>
+        <g transform="rotate(-12 113 76)" stroke="#26476b" fill="none" opacity=".82">
+          <g stroke-width="1.9">
+            <path id="wave" d="M6 55c20-14 43 14 70 0"/>
+            <use href="#wave" y="9"/><use href="#wave" y="18"/><use href="#wave" y="27"/><use href="#wave" y="36"/>
+          </g>
+          <circle cx="116" cy="73" r="39" stroke-width="2"/><circle cx="116" cy="73" r="34"/>
+          <path d="M84 64h64m-64 18h64"/>
+          <path id="arc" d="M88 75a28 27 0 0 1 56 0" stroke="none"/>
+          <g fill="#26476b" stroke="none" font-family="monospace" text-anchor="middle" font-weight="bold">
+            <text font-size="10" letter-spacing="1.4"><textPath href="#arc" startOffset="50%">MAILDESK</textPath></text>
+            <text x="116" y="77" font-size="10" letter-spacing="1.5">POST</text>
+            <text x="116" y="95" font-size="10">✦</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <noscript>Enable JavaScript to ask a question, or use the <a href="/docs">API docs</a>.</noscript>
+    <section id="ask-view" aria-label="Ask Maildesk">
+      <div class="columns">
+        <div class="ask-column">
+          <form class="letter" id="question-form">
+            <label for="question" class="eyebrow">Your question</label>
+            <textarea id="question" maxlength="400" minlength="4" rows="2" required placeholder="Ask about forwarding, delivery or shipping…" spellcheck="true">How long can USPS hold my mail?</textarea>
+            <div class="controls">
+              <span>Leave out names, addresses and tracking numbers.</span>
+              <button class="primary" type="submit" id="submit">Ask <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <section id="result" hidden aria-live="polite" tabindex="-1">
+            <h2 class="eyebrow" id="answer-type"></h2>
+            <p id="answer"></p>
+            <a id="source" target="_blank" rel="noopener noreferrer" hidden></a>
+            <div id="comparison" hidden></div>
+            <a href="#trace" id="jump" hidden>See search details ↓</a>
+          </section>
+          <section class="examples">
+            <h2 class="eyebrow">Try an example</h2>
+            <button type="button">Can I see a picture of my letters before they arrive?</button>
+            <button type="button">Can I print a shipping label without a printer?</button>
+            <button type="button">How much does a PO Box cost?</button>
+          </section>
+        </div>
+        <aside class="side" id="trace" tabindex="-1">
+          <div id="intro">
+            <h2>How it works</h2>
+            <ol>
+              <li><b>Search the guides</b><p>Maildesk ranks 30 passages from 10 USPS guides using keywords and meaning.</p></li>
+              <li><b>Check the evidence</b><p>If the match is weak or the request falls outside the guides, Maildesk declines to answer.</p></li>
+              <li><b>Show the source</b><p>See the original USPS link, the top three matches and the scores behind the decision.</p></li>
+            </ol>
+            <a href="#evaluation">Explore 90 test cases →</a>
+          </div>
+          <div id="live" hidden>
+            <div class="row"><h2>Search details</h2><small class="mono" id="time"></small></div>
+            <div id="ranks"></div>
+            <p class="legend"><i></i>Cosine similarity <i></i>BM25 bonus</p>
+            <p id="decision"></p>
+            <details>
+              <summary>Compare retrieval methods</summary>
+              <dl id="methods"></dl>
+            </details>
+            <details>
+              <summary>API response</summary>
+              <div class="row"><code>POST /answer?explain=true</code><button id="copy" type="button">Copy JSON</button></div>
+              <pre id="json"></pre>
+            </details>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section id="eval-view" hidden aria-label="Evaluation">
+      <div class="row eval-options">
+        <div class="tabs" role="group" aria-label="Evaluation set">
+          <button type="button" data-split="challenge" aria-pressed="true">Challenge · 40</button>
+          <button type="button" data-split="dev" aria-pressed="false">Development · 50</button>
+        </div>
+        <a href="https://github.com/nhs102/maildesk-api#evaluation">Methodology ↗</a>
+      </div>
+      <p class="note" id="set-note" role="status">Loading recorded results…</p>
+      <div id="metrics" hidden>
+        <div class="columns">
+          <div class="chart letter">
+            <h2>Top result accuracy</h2>
+            <p id="chart-sub"></p>
+            <div id="bars"></div>
+            <p id="interpretation"></p>
+          </div>
+          <div class="side outcomes">
+            <h2>Answer decisions</h2>
+            <dl id="counts"></dl>
+            <p>Each question has one expected passage or a label to decline. Scores measure source selection. Helpfulness still needs human review.</p>
+          </div>
+        </div>
+        <div class="row review">
+          <h2 id="case-title">Replay a case</h2>
+          <label><input id="misses" type="checkbox" checked> Only missed cases</label>
+        </div>
+        <div id="cases"></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Built by <a href="https://github.com/nhs102">Shawn Nam</a> · Independent portfolio project</span><span>Based on public guides. Unaffiliated with USPS.</span></footer>
 </div>
-<script>
-const form=document.querySelector('form'),input=document.querySelector('textarea'),result=document.querySelector('#result');
-const title=result.querySelector('h2'),answer=result.querySelector('p'),source=result.querySelector('a');
-for(const b of document.querySelectorAll('.examples button')){
- b.onclick=()=>{ input.value=b.textContent; form.requestSubmit() }
-}
-input.addEventListener('keydown',e=>{
- if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!input.disabled){e.preventDefault();form.requestSubmit()}
-});
-form.onsubmit=async e=>{
- e.preventDefault();
- if(input.disabled)return;
- result.hidden=false;source.hidden=true;title.textContent='Looking up guidance…';answer.textContent='';
- const question=input.value.trim();
- if(question.length<4){title.textContent='Add a little more detail';return}
- document.querySelectorAll('button,textarea').forEach(el=>el.disabled=true);
- try{
-  const response=await fetch('/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),signal:AbortSignal.timeout(60000)});
-  if(!response.ok)throw new Error('Unavailable');
-  const data=await response.json();
-  title.textContent=data.status==='answered'?'From the guides':'Outside these guides';
-  const at=data.highlight?data.answer.indexOf(data.highlight):-1;
-  if(at>=0){
-    const m=document.createElement('mark');m.textContent=data.highlight;
-    answer.replaceChildren(data.answer.slice(0,at),m,data.answer.slice(at+data.highlight.length));
-  }else answer.textContent=data.answer;
-  if(data.sources.length){
-    source.hidden=false;source.href=data.sources[0].url;source.textContent='USPS · '+data.sources[0].title+' ↗';
-  }
- }catch(error){title.textContent='Service unavailable';answer.textContent='Please try again in a moment.'}
- finally{document.querySelectorAll('button,textarea').forEach(el=>el.disabled=false);result.focus({preventScroll:true});result.scrollIntoView({block:'nearest'})}
-};
-</script>
 </body>
 </html>

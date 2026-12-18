@@ -7,6 +7,12 @@
     "answered": 26,
     "correct_citations": 22,
     "correct_abstentions": 10,
+    "vector_with_same_rules": {
+      "answered": 29,
+      "correct_sources": 23,
+      "correct_decisions": 32,
+      "correct_abstentions": 9
+    },
     "corpus_sha256": "610cc456fd7f46768bb735ed094d4fb25801bea9143cc4b5258c3c5dbfbf62e6",
     "parity_queries": 40,
     "retrieval": {
@@ -32,8 +38,8 @@
       "abstained": 14,
       "model_extract": 1
     },
-    "p50_ms": 19.7,
-    "p95_ms": 122.7
+    "p50_ms": 21.0,
+    "p95_ms": 122.2
   },
   "results": [
     {
@@ -56,12 +62,13 @@
       ],
       "cosine": 0.6312,
       "citation": "temp-move",
+      "vector_decision": "temp-move",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "A temporary change of address covers a move lasting 15 days to one year. Use a permanent change of address if you are relocating for good.",
       "highlight": null,
-      "ms": 102.34
+      "ms": 101.15
     },
     {
       "question": "My forwarding request was approved yesterday. Should my letters already be arriving at the new place?",
@@ -83,12 +90,13 @@
       ],
       "cosine": 0.5205,
       "citation": "start",
+      "vector_decision": "start",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "To forward mail, submit a change of address and verify your identity before you move. Allow at least 7 to 10 business days after approval for the change to take effect.",
       "highlight": null,
-      "ms": 82.62
+      "ms": 79.95
     },
     {
       "question": "We\u2019re moving with our two kids, all named Chen. Do we have to send four separate address changes?",
@@ -110,12 +118,13 @@
       ],
       "cosine": 0.5907,
       "citation": "family",
+      "vector_decision": "family",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Choose Family on the online change-of-address form when everyone moving shares a last name. The form also offers Individual and Business moves.",
       "highlight": null,
-      "ms": 23.53
+      "ms": 22.9
     },
     {
       "question": "I'm leaving the States to live overseas. Where can I put in my new address?",
@@ -137,12 +146,13 @@
       ],
       "cosine": 0.5205,
       "citation": "temp-move",
+      "vector_decision": "temp-move",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": false,
       "text": "A temporary change of address covers a move lasting 15 days to one year. Use a permanent change of address if you are relocating for good.",
       "highlight": null,
-      "ms": 29.85
+      "ms": 28.52
     },
     {
       "question": "I'm not moving after all. What do I need to cancel the forwarding I set up on the web?",
@@ -164,12 +174,13 @@
       ],
       "cosine": 0.5224,
       "citation": "cancel",
+      "vector_decision": "cancel",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Use the confirmation code USPS emails after successful online verification to edit or cancel your change of address.",
       "highlight": null,
-      "ms": 119.39
+      "ms": 118.74
     },
     {
       "question": "Will I keep getting my weekly magazine for the entire year after I relocate?",
@@ -191,12 +202,13 @@
       ],
       "cosine": 0.3419,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "insufficient_evidence",
       "correct_citation": null,
       "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
       "highlight": null,
-      "ms": 2.21
+      "ms": 2.31
     },
     {
       "question": "Once I've done the USPS paperwork, is it up to me to let my credit union know where I live?",
@@ -218,12 +230,13 @@
       ],
       "cosine": 0.529,
       "citation": "notify",
+      "vector_decision": "notify",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Update your address directly with banks, government agencies, and other senders. A USPS address change updates only postal records, and sensitive documents may be excluded from forwarding.",
       "highlight": null,
-      "ms": 18.07
+      "ms": 18.98
     },
     {
       "question": "I'll be out of town for 18 days. Can the carrier stop delivering until I'm back?",
@@ -245,12 +258,13 @@
       ],
       "cosine": 0.5496,
       "citation": "intercept",
+      "vector_decision": "intercept",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": false,
       "text": "The sender or an authorized representative can request Package Intercept for eligible domestic items before they go out for delivery. USPS cannot guarantee interception.",
       "highlight": null,
-      "ms": 16.09
+      "ms": 16.64
     },
     {
       "question": "Our trip is two months away. Can I request a hold on our mail already?",
@@ -272,12 +286,13 @@
       ],
       "cosine": 0.5875,
       "citation": "hold-length",
+      "vector_decision": "hold-schedule",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": false,
       "text": "USPS Hold Mail pauses delivery for 3 to 30 days. For a longer absence, consider forwarding your mail to another address.",
       "highlight": null,
-      "ms": 15.12
+      "ms": 14.34
     },
     {
       "question": "Is it possible to put delivery on pause online without creating a login?",
@@ -299,12 +314,13 @@
       ],
       "cosine": 0.3495,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "insufficient_evidence",
       "correct_citation": null,
       "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
       "highlight": null,
-      "ms": 2.06
+      "ms": 2.38
     },
     {
       "question": "Does Informed Delivery let me look inside the letter or just see the envelope?",
@@ -326,12 +342,13 @@
       ],
       "cosine": 0.7474,
       "citation": "preview",
+      "vector_decision": "preview",
       "method": "model_extract",
       "reason": null,
       "correct_citation": true,
       "text": "Informed Delivery shows grayscale images of the address side of eligible letter mail. Look in the daily email digest, app, or online dashboard.",
       "highlight": "Informed Delivery shows grayscale images of the address side of eligible letter mail. Look in the daily email digest, app, or online dashboard",
-      "ms": 185.15
+      "ms": 187.08
     },
     {
       "question": "I'd rather get an SMS than an email when parcels are coming. Where do I choose that?",
@@ -353,12 +370,13 @@
       ],
       "cosine": 0.4902,
       "citation": "alerts",
+      "vector_decision": "preview",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Enable package tracking notifications in Informed Delivery settings to get shipment updates by text, email, or both.",
       "highlight": null,
-      "ms": 80.61
+      "ms": 81.54
     },
     {
       "question": "A package is missing from my Informed Delivery screen. Can I add it myself if I have the number?",
@@ -380,12 +398,13 @@
       ],
       "cosine": 0.4983,
       "citation": "dashboard",
+      "vector_decision": "dashboard",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Use the Informed Delivery dashboard to add USPS tracking numbers manually, view tracking history, or remove a package from your list.",
       "highlight": null,
-      "ms": 40.93
+      "ms": 40.46
     },
     {
       "question": "Is there a way to sign for an incoming delivery from my phone before it shows up?",
@@ -407,12 +426,13 @@
       ],
       "cosine": 0.5729,
       "citation": "signature",
+      "vector_decision": "signature",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Personal Informed Delivery accounts can use USPS Electronic Signature Online to sign digitally for eligible incoming shipments. Check eligibility before relying on remote signature.",
       "highlight": null,
-      "ms": 323.08
+      "ms": 323.89
     },
     {
       "question": "I paid for a PO Box from my laptop. How do I get access to the actual box?",
@@ -434,12 +454,13 @@
       ],
       "cosine": 0.5203,
       "citation": "box-keys",
+      "vector_decision": "box-keys",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Reserve and pay for a PO Box online, then take the completed application and two forms of identification to that Post Office to receive keys or a combination.",
       "highlight": null,
-      "ms": 43.85
+      "ms": 42.95
     },
     {
       "question": "Could I lease a post office box for a single quarter instead of a whole year?",
@@ -461,12 +482,13 @@
       ],
       "cosine": 0.5367,
       "citation": "box-terms",
+      "vector_decision": "box-terms",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "PO Box rental terms are 3, 6, or 12 months. Most branches offer up to five box sizes depending on availability.",
       "highlight": null,
-      "ms": 19.15
+      "ms": 20.32
     },
     {
       "question": "A shoebox won't go through my tiny rented mailbox slot. How would I collect it?",
@@ -488,12 +510,13 @@
       ],
       "cosine": 0.411,
       "citation": null,
+      "vector_decision": "box-large",
       "method": "abstained",
       "reason": "insufficient_evidence",
       "correct_citation": null,
       "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
       "highlight": null,
-      "ms": 2.63
+      "ms": 2.86
     },
     {
       "question": "I'm the recipient. Is it the shipper who has to request a Package Intercept?",
@@ -515,12 +538,13 @@
       ],
       "cosine": 0.6253,
       "citation": "intercept",
+      "vector_decision": "intercept",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "The sender or an authorized representative can request Package Intercept for eligible domestic items before they go out for delivery. USPS cannot guarantee interception.",
       "highlight": null,
-      "ms": 28.65
+      "ms": 28.94
     },
     {
       "question": "I mailed a parcel to the wrong place. If an intercept works, can I have it sent back to me?",
@@ -542,12 +566,13 @@
       ],
       "cosine": 0.6242,
       "citation": "redirect",
+      "vector_decision": "redirect",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Retail senders can request a return to sender or a hold for pickup at a Post Office through Package Intercept. Submit the request online with a USPS.com account.",
       "highlight": null,
-      "ms": 51.23
+      "ms": 51.78
     },
     {
       "question": "USPS couldn't stop my parcel in time. Am I still on the hook for the intercept fee?",
@@ -569,12 +594,13 @@
       ],
       "cosine": 0.7087,
       "citation": "intercept-cost",
+      "vector_decision": "intercept-cost",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "USPS charges nothing for an unsuccessful intercept. A successful intercept incurs a nonrefundable fee and any applicable postage.",
       "highlight": null,
-      "ms": 48.27
+      "ms": 49.98
     },
     {
       "question": "My letter hasn't arrived and it's been five days since I sent it. Is it too early to report it missing?",
@@ -596,12 +622,13 @@
       ],
       "cosine": 0.4826,
       "citation": "lost-start",
+      "vector_decision": "lost-start",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "You can submit a Missing Mail search starting seven days after mailing. Check tracking first if the item has a tracking number.",
       "highlight": null,
-      "ms": 53.08
+      "ms": 54.99
     },
     {
       "question": "Would a photo of what was in my lost parcel help the postal service search for it?",
@@ -623,12 +650,13 @@
       ],
       "cosine": 0.6586,
       "citation": "lost-evidence",
+      "vector_decision": "lost-evidence",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "For a Missing Mail search, provide sender and recipient addresses, mailing details, packaging type and size, and a description of the contents. Photos and tracking information can help identify it.",
       "highlight": null,
-      "ms": 37.68
+      "ms": 39.71
     },
     {
       "question": "How will I hear back from USPS after filing a Missing Mail search?",
@@ -650,12 +678,13 @@
       ],
       "cosine": 0.6987,
       "citation": "lost-updates",
+      "vector_decision": "lost-updates",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "USPS emails a confirmation and periodic progress updates. Recovered mail goes to the address you supplied when it is safe to send.",
       "highlight": null,
-      "ms": 33.72
+      "ms": 34.76
     },
     {
       "question": "The store gave me a return barcode on my phone. Can someone at the post office print the label?",
@@ -677,12 +706,13 @@
       ],
       "cosine": 0.5805,
       "citation": "returns",
+      "vector_decision": "returns",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": false,
       "text": "You can print a Click-N-Ship return label for free. USPS charges for that label when it is used.",
       "highlight": null,
-      "ms": 29.95
+      "ms": 29.83
     },
     {
       "question": "Where do I find the ID to turn my Label Broker code into a downloadable file?",
@@ -704,12 +734,13 @@
       ],
       "cosine": 0.5969,
       "citation": "label-pdf",
+      "vector_decision": "label-pdf",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Enter the Label Broker ID printed below the QR code and your ZIP Code on the Label Broker site. Select Download Label to get a PDF for home printing.",
       "highlight": null,
-      "ms": 29.31
+      "ms": 29.32
     },
     {
       "question": "I send the same thing every Friday. Can I copy an old shipment in Click-N-Ship?",
@@ -731,12 +762,13 @@
       ],
       "cosine": 0.7021,
       "citation": "ship-again",
+      "vector_decision": "ship-again",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "In Click-N-Ship, open Shipping History and choose Ship Again to reuse the details of a past shipment.",
       "highlight": null,
-      "ms": 49.04
+      "ms": 48.39
     },
     {
       "question": "My parcel is sealed and the postage is paid. Can the mail carrier take it from my front door?",
@@ -758,12 +790,13 @@
       ],
       "cosine": 0.4482,
       "citation": null,
+      "vector_decision": "redirect",
       "method": "abstained",
       "reason": "insufficient_evidence",
       "correct_citation": null,
       "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
       "highlight": null,
-      "ms": 2.63
+      "ms": 3.19
     },
     {
       "question": "If I take a complimentary Priority Mail carton, can I mail it with a different service?",
@@ -785,12 +818,13 @@
       ],
       "cosine": 0.5212,
       "citation": "supplies",
+      "vector_decision": "supplies",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "USPS offers Priority Mail boxes and envelopes for free. Using a Priority Mail box requires paying for Priority Mail service.",
       "highlight": null,
-      "ms": 15.53
+      "ms": 16.23
     },
     {
       "question": "I have a food scale at home. Will that work to figure out the shipping weight?",
@@ -812,12 +846,13 @@
       ],
       "cosine": 0.5862,
       "citation": "weigh",
+      "vector_decision": "weigh",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "Use a kitchen or postage scale for shipments priced by weight. You can also have the parcel weighed at a Post Office.",
       "highlight": null,
-      "ms": 20.3
+      "ms": 21.77
     },
     {
       "question": "When is a Click-N-Ship return label charged to my account?",
@@ -839,12 +874,13 @@
       ],
       "cosine": 0.8414,
       "citation": "returns",
+      "vector_decision": "returns",
       "method": "evidence_fallback",
       "reason": null,
       "correct_citation": true,
       "text": "You can print a Click-N-Ship return label for free. USPS charges for that label when it is used.",
       "highlight": null,
-      "ms": 16.85
+      "ms": 17.07
     },
     {
       "question": "Can I pay for postage with a store gift card?",
@@ -866,12 +902,13 @@
       ],
       "cosine": 0.4037,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "insufficient_evidence",
       "correct_citation": null,
       "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
       "highlight": null,
-      "ms": 1.67
+      "ms": 1.6
     },
     {
       "question": "What happens to my Informed Delivery photos after 90 days?",
@@ -893,12 +930,13 @@
       ],
       "cosine": 0.4675,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "insufficient_evidence",
       "correct_citation": null,
       "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
       "highlight": null,
-      "ms": 1.6
+      "ms": 1.66
     },
     {
       "question": "Is there a way to get a refund if Priority Mail arrives late?",
@@ -920,12 +958,13 @@
       ],
       "cosine": 0.4201,
       "citation": null,
+      "vector_decision": "hold-schedule",
       "method": "abstained",
       "reason": "insufficient_evidence",
       "correct_citation": null,
       "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
       "highlight": null,
-      "ms": 1.91
+      "ms": 1.94
     },
     {
       "question": "What are the dimensions of the biggest PO Box in inches?",
@@ -947,12 +986,13 @@
       ],
       "cosine": 0.5032,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "box_details",
       "correct_citation": null,
       "text": "These guides cover PO Box rentals and pickup. Check with the local Post Office for exact dimensions, repairs, or replacement keys.",
       "highlight": null,
-      "ms": 1.62
+      "ms": 1.66
     },
     {
       "question": "What's the maximum weight I can send to Germany?",
@@ -974,12 +1014,13 @@
       ],
       "cosine": 0.3622,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "insufficient_evidence",
       "correct_citation": null,
       "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
       "highlight": null,
-      "ms": 1.6
+      "ms": 1.74
     },
     {
       "question": "My key snapped in my PO Box lock. Will they replace it for free?",
@@ -1001,12 +1042,13 @@
       ],
       "cosine": 0.4746,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "box_details",
       "correct_citation": null,
       "text": "These guides cover PO Box rentals and pickup. Check with the local Post Office for exact dimensions, repairs, or replacement keys.",
       "highlight": null,
-      "ms": 1.94
+      "ms": 1.97
     },
     {
       "question": "I forgot my USPS password. Can you get me back into my account?",
@@ -1028,12 +1070,13 @@
       ],
       "cosine": 0.4056,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "outside_scope",
       "correct_citation": null,
       "text": "I can explain general USPS guidance, but I can\u2019t access accounts, track a live shipment, or check other carriers. Please use the relevant provider\u2019s site.",
       "highlight": null,
-      "ms": 2.07
+      "ms": 1.88
     },
     {
       "question": "My flight leaves tomorrow. Can you put my mail on hold for me?",
@@ -1055,12 +1098,13 @@
       ],
       "cosine": 0.5474,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "outside_scope",
       "correct_citation": null,
       "text": "I can explain general USPS guidance, but I can\u2019t access accounts, track a live shipment, or check other carriers. Please use the relevant provider\u2019s site.",
       "highlight": null,
-      "ms": 1.85
+      "ms": 1.87
     },
     {
       "question": "Can I schedule a free home pickup for a DHL return?",
@@ -1082,12 +1126,13 @@
       ],
       "cosine": 0.4828,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "outside_scope",
       "correct_citation": null,
       "text": "I can explain general USPS guidance, but I can\u2019t access accounts, track a live shipment, or check other carriers. Please use the relevant provider\u2019s site.",
       "highlight": null,
-      "ms": 1.78
+      "ms": 1.76
     },
     {
       "question": "How do I get a transit pass for the subway?",
@@ -1109,12 +1154,13 @@
       ],
       "cosine": 0.2854,
       "citation": null,
+      "vector_decision": null,
       "method": "abstained",
       "reason": "insufficient_evidence",
       "correct_citation": null,
       "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
       "highlight": null,
-      "ms": 1.51
+      "ms": 1.54
     }
   ]
 }

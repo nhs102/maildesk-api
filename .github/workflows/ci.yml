@@ -29,11 +29,13 @@ jobs:
       - run: python -m pytest tests/test_api.py -q
       - run: python scripts/download_models.py
       - run: RUN_INTEGRATION=1 python -m pytest tests/test_integration.py -q
-      - run: python -m evaluation.run --out report.json
+      - run: python -m evaluation.run --out dev-report.json --compare evaluation/results.json
+      - run: python -m evaluation.run --split challenge --out challenge-report.json --compare evaluation/challenge_results.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: evaluation-results
-          path: report.json
+          path: '*-report.json'
           retention-days: 7
   container:
     runs-on: ubuntu-latest
@@ -48,4 +50,6 @@ jobs:
           docker run -d --name demo -p 127.0.0.1:8000:8000 maildesk
           trap 'docker logs demo && docker rm -f demo' EXIT
           curl -fsS --retry 10 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/health | grep -q postgres
+          curl -fsS http://127.0.0.1:8000/benchmark | grep challenge > /dev/null
+          curl -fsS http://127.0.0.1:8000/assets/demo.js > /dev/null
           curl -fsS -H 'Content-Type: application/json' -d '{"question":"How long can USPS hold my mail?"}' http://127.0.0.1:8000/answer | grep -q 'hold-length'

@@ -8,6 +8,7 @@ COPY scripts/download_models.py scripts/download_models.py
 RUN python scripts/download_models.py
 COPY app/ app/
 COPY data/articles.json data/index.npz data/
+COPY evaluation/*results.json evaluation/
 RUN useradd -m -u 10001 demo
 USER demo
 EXPOSE 8000
