@@ -14,13 +14,24 @@ from app.main import init_desk
 from app.search import MemoryIndex, corpus, fingerprint, read_index
 
 HERE = Path(__file__).resolve().parent
+SETS = {"dev": "questions.json", "challenge": "challenge.json"}
 
 
-def evaluate(backend):
-    questions = json.loads((HERE / "questions.json").read_text())
+def questions_for(split):
+    sets = {key: json.loads((HERE / path).read_text()) for key, path in SETS.items()}
+    all_text = [
+        " ".join(q["question"].lower().split()) for qs in sets.values() for q in qs
+    ]
+    assert len(all_text) == len(set(all_text)), "Duplicate benchmark question"
+    return sets[split]
+
+
+def evaluate(backend, split="dev"):
+    questions = questions_for(split)
     articles = corpus()
     reference = {a.id: a for a in articles}
-    assert len(questions) == len(set(item["question"] for item in questions)) == 50
+    if split == "challenge":
+        assert {q["expected"] for q in questions} == {*reference, None}
     assert all(q["expected"] is None or q["expected"] in reference for q in questions)
     rows = []
     mirror = MemoryIndex(read_index(articles))
@@ -53,6 +64,7 @@ def evaluate(backend):
                     "cosine": round(ranking.confidence, 4),
                     "citation": citation.id if citation else None,
                     "method": response.method,
+                    "reason": response.reason,
                     "correct_citation": hit if citation else None,
                     "text": response.answer,
                     "highlight": response.highlight,
@@ -62,10 +74,16 @@ def evaluate(backend):
     known = [r for r in rows if r["expected"]]
     unknown = [r for r in rows if not r["expected"]]
     answered = [r for r in rows if r["citation"]]
-    assert len(known) == 40 and len(unknown) == 10
+    assert len(known) == (40 if split == "dev" else 30) and len(unknown) == 10
     counts = Counter(r["method"] for r in rows)
     report = {
+        "split": split,
         "backend": backend,
+        "questions": len(questions),
+        "supported": len(known),
+        "answered": len(answered),
+        "correct_citations": sum(r["correct_citation"] for r in answered),
+        "correct_abstentions": sum(not r["citation"] for r in unknown),
         "corpus_sha256": fingerprint(articles),
         "parity_queries": len(rows) if backend == "postgres" else None,
         "retrieval": {
@@ -94,11 +112,12 @@ def evaluate(backend):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--backend", choices=["postgres", "memory"], default="postgres")
+    p.add_argument("--split", choices=SETS, default="dev")
     p.add_argument("--out", type=Path)
     args = p.parse_args()
-    result = evaluate(args.backend)
+    result = evaluate(args.backend, args.split)
     print(json.dumps(result["summary"], indent=2))
     if args.out:
         args.out.write_text(json.dumps(result, indent=2) + "\n")
-    if result["summary"]["correct_decisions"] < 40:
+    if args.split == "dev" and result["summary"]["correct_decisions"] < 40:
         raise SystemExit("Less than 40 of 50 expected citation/abstention decisions")

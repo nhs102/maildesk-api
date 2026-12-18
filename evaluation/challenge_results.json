@@ -1,0 +1,1120 @@
+{
+  "summary": {
+    "split": "challenge",
+    "backend": "postgres",
+    "questions": 40,
+    "supported": 30,
+    "answered": 29,
+    "correct_citations": 22,
+    "correct_abstentions": 7,
+    "corpus_sha256": "610cc456fd7f46768bb735ed094d4fb25801bea9143cc4b5258c3c5dbfbf62e6",
+    "parity_queries": 40,
+    "retrieval": {
+      "bm25": {
+        "hit@1": 0.5333333333333333,
+        "hit@3": 0.7333333333333333
+      },
+      "vector": {
+        "hit@1": 0.8,
+        "hit@3": 0.9333333333333333
+      },
+      "hybrid": {
+        "hit@1": 0.7666666666666667,
+        "hit@3": 0.9333333333333333
+      }
+    },
+    "citation_precision": 0.7586206896551724,
+    "supported_coverage": 0.8666666666666667,
+    "unsupported_abstention": 0.7,
+    "correct_decisions": 29,
+    "modes": {
+      "evidence_fallback": 28,
+      "abstained": 11,
+      "model_extract": 1
+    },
+    "p50_ms": 21.6,
+    "p95_ms": 119.4
+  },
+  "results": [
+    {
+      "question": "I'm renting a place for the winter. Is eight months too long for a temporary address change?",
+      "expected": "temp-move",
+      "bm25": [
+        "temp-move",
+        "start",
+        "verification"
+      ],
+      "vector": [
+        "temp-move",
+        "start",
+        "notify"
+      ],
+      "hybrid": [
+        "temp-move",
+        "start",
+        "notify"
+      ],
+      "cosine": 0.6312,
+      "citation": "temp-move",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "A temporary change of address covers a move lasting 15 days to one year. Use a permanent change of address if you are relocating for good.",
+      "highlight": null,
+      "ms": 103.5
+    },
+    {
+      "question": "My forwarding request was approved yesterday. Should my letters already be arriving at the new place?",
+      "expected": "start",
+      "bm25": [
+        "redirect",
+        "preview",
+        "hold-account"
+      ],
+      "vector": [
+        "start",
+        "temp-move",
+        "notify"
+      ],
+      "hybrid": [
+        "start",
+        "temp-move",
+        "periodicals"
+      ],
+      "cosine": 0.5205,
+      "citation": "start",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "To forward mail, submit a change of address and verify your identity before you move. Allow at least 7 to 10 business days after approval for the change to take effect.",
+      "highlight": null,
+      "ms": 82.58
+    },
+    {
+      "question": "We\u2019re moving with our two kids, all named Chen. Do we have to send four separate address changes?",
+      "expected": "family",
+      "bm25": [
+        "verification",
+        "family",
+        "notify"
+      ],
+      "vector": [
+        "family",
+        "notify",
+        "start"
+      ],
+      "hybrid": [
+        "family",
+        "notify",
+        "verification"
+      ],
+      "cosine": 0.5907,
+      "citation": "family",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Choose Family on the online change-of-address form when everyone moving shares a last name. The form also offers Individual and Business moves.",
+      "highlight": null,
+      "ms": 22.75
+    },
+    {
+      "question": "I'm leaving the States to live overseas. Where can I put in my new address?",
+      "expected": "verification",
+      "bm25": [
+        "hold-schedule",
+        "verification",
+        "temp-move"
+      ],
+      "vector": [
+        "temp-move",
+        "notify",
+        "verification"
+      ],
+      "hybrid": [
+        "temp-move",
+        "verification",
+        "notify"
+      ],
+      "cosine": 0.5205,
+      "citation": "temp-move",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": false,
+      "text": "A temporary change of address covers a move lasting 15 days to one year. Use a permanent change of address if you are relocating for good.",
+      "highlight": null,
+      "ms": 29.09
+    },
+    {
+      "question": "I'm not moving after all. What do I need to cancel the forwarding I set up on the web?",
+      "expected": "cancel",
+      "bm25": [
+        "cancel",
+        "start",
+        "hold-schedule"
+      ],
+      "vector": [
+        "cancel",
+        "start",
+        "notify"
+      ],
+      "hybrid": [
+        "cancel",
+        "start",
+        "notify"
+      ],
+      "cosine": 0.5224,
+      "citation": "cancel",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Use the confirmation code USPS emails after successful online verification to edit or cancel your change of address.",
+      "highlight": null,
+      "ms": 115.83
+    },
+    {
+      "question": "Will I keep getting my weekly magazine for the entire year after I relocate?",
+      "expected": "periodicals",
+      "bm25": [
+        "periodicals",
+        "temp-move",
+        "cancel"
+      ],
+      "vector": [
+        "periodicals",
+        "temp-move",
+        "hold-schedule"
+      ],
+      "hybrid": [
+        "periodicals",
+        "temp-move",
+        "start"
+      ],
+      "cosine": 0.3419,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 2.37
+    },
+    {
+      "question": "Once I've done the USPS paperwork, is it up to me to let my credit union know where I live?",
+      "expected": "notify",
+      "bm25": [
+        "box-terms",
+        "hold-schedule",
+        "start"
+      ],
+      "vector": [
+        "notify",
+        "signature",
+        "verification"
+      ],
+      "hybrid": [
+        "notify",
+        "signature",
+        "start"
+      ],
+      "cosine": 0.529,
+      "citation": "notify",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Update your address directly with banks, government agencies, and other senders. A USPS address change updates only postal records, and sensitive documents may be excluded from forwarding.",
+      "highlight": null,
+      "ms": 18.44
+    },
+    {
+      "question": "I'll be out of town for 18 days. Can the carrier stop delivering until I'm back?",
+      "expected": "hold-length",
+      "bm25": [
+        "intercept",
+        "hold-schedule",
+        "periodicals"
+      ],
+      "vector": [
+        "intercept",
+        "hold-length",
+        "hold-schedule"
+      ],
+      "hybrid": [
+        "intercept",
+        "hold-length",
+        "hold-schedule"
+      ],
+      "cosine": 0.5496,
+      "citation": "intercept",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": false,
+      "text": "The sender or an authorized representative can request Package Intercept for eligible domestic items before they go out for delivery. USPS cannot guarantee interception.",
+      "highlight": null,
+      "ms": 17.87
+    },
+    {
+      "question": "Our trip is two months away. Can I request a hold on our mail already?",
+      "expected": "hold-schedule",
+      "bm25": [
+        "hold-account",
+        "redirect",
+        "hold-length"
+      ],
+      "vector": [
+        "hold-schedule",
+        "hold-length",
+        "hold-account"
+      ],
+      "hybrid": [
+        "hold-length",
+        "hold-schedule",
+        "hold-account"
+      ],
+      "cosine": 0.5875,
+      "citation": "hold-length",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": false,
+      "text": "USPS Hold Mail pauses delivery for 3 to 30 days. For a longer absence, consider forwarding your mail to another address.",
+      "highlight": null,
+      "ms": 15.01
+    },
+    {
+      "question": "Is it possible to put delivery on pause online without creating a login?",
+      "expected": "hold-account",
+      "bm25": [
+        "hold-length",
+        "label-qr",
+        "signature"
+      ],
+      "vector": [
+        "intercept",
+        "signature",
+        "redirect"
+      ],
+      "hybrid": [
+        "hold-length",
+        "signature",
+        "intercept"
+      ],
+      "cosine": 0.3495,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 2.0
+    },
+    {
+      "question": "Does Informed Delivery let me look inside the letter or just see the envelope?",
+      "expected": "preview",
+      "bm25": [
+        "preview",
+        "box-large",
+        "alerts"
+      ],
+      "vector": [
+        "preview",
+        "alerts",
+        "lost-updates"
+      ],
+      "hybrid": [
+        "preview",
+        "alerts",
+        "signature"
+      ],
+      "cosine": 0.7474,
+      "citation": "preview",
+      "method": "model_extract",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Informed Delivery shows grayscale images of the address side of eligible letter mail. Look in the daily email digest, app, or online dashboard.",
+      "highlight": "Informed Delivery shows grayscale images of the address side of eligible letter mail. Look in the daily email digest, app, or online dashboard",
+      "ms": 186.65
+    },
+    {
+      "question": "I'd rather get an SMS than an email when parcels are coming. Where do I choose that?",
+      "expected": "alerts",
+      "bm25": [
+        "alerts",
+        "weigh",
+        "ship-again"
+      ],
+      "vector": [
+        "preview",
+        "alerts",
+        "redirect"
+      ],
+      "hybrid": [
+        "alerts",
+        "preview",
+        "weigh"
+      ],
+      "cosine": 0.4902,
+      "citation": "alerts",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Enable package tracking notifications in Informed Delivery settings to get shipment updates by text, email, or both.",
+      "highlight": null,
+      "ms": 81.14
+    },
+    {
+      "question": "A package is missing from my Informed Delivery screen. Can I add it myself if I have the number?",
+      "expected": "dashboard",
+      "bm25": [
+        "dashboard",
+        "lost-start",
+        "alerts"
+      ],
+      "vector": [
+        "dashboard",
+        "alerts",
+        "pickup"
+      ],
+      "hybrid": [
+        "dashboard",
+        "alerts",
+        "pickup"
+      ],
+      "cosine": 0.4983,
+      "citation": "dashboard",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Use the Informed Delivery dashboard to add USPS tracking numbers manually, view tracking history, or remove a package from your list.",
+      "highlight": null,
+      "ms": 42.67
+    },
+    {
+      "question": "Is there a way to sign for an incoming delivery from my phone before it shows up?",
+      "expected": "signature",
+      "bm25": [
+        "signature",
+        "preview",
+        "start"
+      ],
+      "vector": [
+        "signature",
+        "redirect",
+        "pickup"
+      ],
+      "hybrid": [
+        "signature",
+        "preview",
+        "redirect"
+      ],
+      "cosine": 0.5729,
+      "citation": "signature",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Personal Informed Delivery accounts can use USPS Electronic Signature Online to sign digitally for eligible incoming shipments. Check eligibility before relying on remote signature.",
+      "highlight": null,
+      "ms": 319.52
+    },
+    {
+      "question": "I paid for a PO Box from my laptop. How do I get access to the actual box?",
+      "expected": "box-keys",
+      "bm25": [
+        "box-large",
+        "box-terms",
+        "box-keys"
+      ],
+      "vector": [
+        "box-keys",
+        "box-large",
+        "pickup"
+      ],
+      "hybrid": [
+        "box-keys",
+        "box-large",
+        "box-terms"
+      ],
+      "cosine": 0.5203,
+      "citation": "box-keys",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Reserve and pay for a PO Box online, then take the completed application and two forms of identification to that Post Office to receive keys or a combination.",
+      "highlight": null,
+      "ms": 41.27
+    },
+    {
+      "question": "Could I lease a post office box for a single quarter instead of a whole year?",
+      "expected": "box-terms",
+      "bm25": [
+        "label-qr",
+        "box-keys",
+        "weigh"
+      ],
+      "vector": [
+        "box-terms",
+        "box-large",
+        "box-keys"
+      ],
+      "hybrid": [
+        "box-terms",
+        "box-keys",
+        "box-large"
+      ],
+      "cosine": 0.5367,
+      "citation": "box-terms",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "PO Box rental terms are 3, 6, or 12 months. Most branches offer up to five box sizes depending on availability.",
+      "highlight": null,
+      "ms": 18.96
+    },
+    {
+      "question": "A shoebox won't go through my tiny rented mailbox slot. How would I collect it?",
+      "expected": "box-large",
+      "bm25": [
+        "intercept",
+        "box-keys",
+        "redirect"
+      ],
+      "vector": [
+        "box-large",
+        "box-keys",
+        "lost-updates"
+      ],
+      "hybrid": [
+        "box-keys",
+        "box-large",
+        "redirect"
+      ],
+      "cosine": 0.411,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 2.73
+    },
+    {
+      "question": "I'm the recipient. Is it the shipper who has to request a Package Intercept?",
+      "expected": "intercept",
+      "bm25": [
+        "redirect",
+        "intercept",
+        "intercept-cost"
+      ],
+      "vector": [
+        "intercept",
+        "intercept-cost",
+        "redirect"
+      ],
+      "hybrid": [
+        "intercept",
+        "redirect",
+        "intercept-cost"
+      ],
+      "cosine": 0.6253,
+      "citation": "intercept",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "The sender or an authorized representative can request Package Intercept for eligible domestic items before they go out for delivery. USPS cannot guarantee interception.",
+      "highlight": null,
+      "ms": 28.23
+    },
+    {
+      "question": "I mailed a parcel to the wrong place. If an intercept works, can I have it sent back to me?",
+      "expected": "redirect",
+      "bm25": [
+        "redirect",
+        "intercept-cost",
+        "weigh"
+      ],
+      "vector": [
+        "redirect",
+        "intercept-cost",
+        "intercept"
+      ],
+      "hybrid": [
+        "redirect",
+        "intercept-cost",
+        "intercept"
+      ],
+      "cosine": 0.6242,
+      "citation": "redirect",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Retail senders can request a return to sender or a hold for pickup at a Post Office through Package Intercept. Submit the request online with a USPS.com account.",
+      "highlight": null,
+      "ms": 51.7
+    },
+    {
+      "question": "USPS couldn't stop my parcel in time. Am I still on the hook for the intercept fee?",
+      "expected": "intercept-cost",
+      "bm25": [
+        "intercept-cost",
+        "intercept",
+        "redirect"
+      ],
+      "vector": [
+        "intercept-cost",
+        "intercept",
+        "redirect"
+      ],
+      "hybrid": [
+        "intercept-cost",
+        "intercept",
+        "redirect"
+      ],
+      "cosine": 0.7087,
+      "citation": "intercept-cost",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "USPS charges nothing for an unsuccessful intercept. A successful intercept incurs a nonrefundable fee and any applicable postage.",
+      "highlight": null,
+      "ms": 48.5
+    },
+    {
+      "question": "My letter hasn't arrived and it's been five days since I sent it. Is it too early to report it missing?",
+      "expected": "lost-start",
+      "bm25": [
+        "lost-start",
+        "box-terms",
+        "box-large"
+      ],
+      "vector": [
+        "lost-start",
+        "lost-updates",
+        "preview"
+      ],
+      "hybrid": [
+        "lost-start",
+        "lost-updates",
+        "preview"
+      ],
+      "cosine": 0.4826,
+      "citation": "lost-start",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "You can submit a Missing Mail search starting seven days after mailing. Check tracking first if the item has a tracking number.",
+      "highlight": null,
+      "ms": 53.27
+    },
+    {
+      "question": "Would a photo of what was in my lost parcel help the postal service search for it?",
+      "expected": "lost-evidence",
+      "bm25": [
+        "lost-evidence",
+        "lost-start",
+        "supplies"
+      ],
+      "vector": [
+        "lost-evidence",
+        "lost-updates",
+        "preview"
+      ],
+      "hybrid": [
+        "lost-evidence",
+        "lost-updates",
+        "preview"
+      ],
+      "cosine": 0.6586,
+      "citation": "lost-evidence",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "For a Missing Mail search, provide sender and recipient addresses, mailing details, packaging type and size, and a description of the contents. Photos and tracking information can help identify it.",
+      "highlight": null,
+      "ms": 37.72
+    },
+    {
+      "question": "How will I hear back from USPS after filing a Missing Mail search?",
+      "expected": "lost-updates",
+      "bm25": [
+        "lost-start",
+        "lost-updates",
+        "lost-evidence"
+      ],
+      "vector": [
+        "lost-updates",
+        "lost-start",
+        "lost-evidence"
+      ],
+      "hybrid": [
+        "lost-updates",
+        "lost-start",
+        "lost-evidence"
+      ],
+      "cosine": 0.6987,
+      "citation": "lost-updates",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "USPS emails a confirmation and periodic progress updates. Recovered mail goes to the address you supplied when it is safe to send.",
+      "highlight": null,
+      "ms": 34.13
+    },
+    {
+      "question": "The store gave me a return barcode on my phone. Can someone at the post office print the label?",
+      "expected": "label-qr",
+      "bm25": [
+        "returns",
+        "label-qr",
+        "pickup"
+      ],
+      "vector": [
+        "returns",
+        "label-pdf",
+        "label-qr"
+      ],
+      "hybrid": [
+        "returns",
+        "label-qr",
+        "label-pdf"
+      ],
+      "cosine": 0.5805,
+      "citation": "returns",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": false,
+      "text": "You can print a Click-N-Ship return label for free. USPS charges for that label when it is used.",
+      "highlight": null,
+      "ms": 28.71
+    },
+    {
+      "question": "Where do I find the ID to turn my Label Broker code into a downloadable file?",
+      "expected": "label-pdf",
+      "bm25": [
+        "label-pdf",
+        "label-qr",
+        "returns"
+      ],
+      "vector": [
+        "label-pdf",
+        "label-qr",
+        "returns"
+      ],
+      "hybrid": [
+        "label-pdf",
+        "label-qr",
+        "returns"
+      ],
+      "cosine": 0.5969,
+      "citation": "label-pdf",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Enter the Label Broker ID printed below the QR code and your ZIP Code on the Label Broker site. Select Download Label to get a PDF for home printing.",
+      "highlight": null,
+      "ms": 27.94
+    },
+    {
+      "question": "I send the same thing every Friday. Can I copy an old shipment in Click-N-Ship?",
+      "expected": "ship-again",
+      "bm25": [
+        "ship-again",
+        "returns",
+        "lost-updates"
+      ],
+      "vector": [
+        "ship-again",
+        "redirect",
+        "returns"
+      ],
+      "hybrid": [
+        "ship-again",
+        "returns",
+        "redirect"
+      ],
+      "cosine": 0.7021,
+      "citation": "ship-again",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "In Click-N-Ship, open Shipping History and choose Ship Again to reuse the details of a past shipment.",
+      "highlight": null,
+      "ms": 48.43
+    },
+    {
+      "question": "My parcel is sealed and the postage is paid. Can the mail carrier take it from my front door?",
+      "expected": "pickup",
+      "bm25": [
+        "weigh",
+        "start",
+        "lost-evidence"
+      ],
+      "vector": [
+        "redirect",
+        "box-large",
+        "intercept"
+      ],
+      "hybrid": [
+        "weigh",
+        "box-large",
+        "redirect"
+      ],
+      "cosine": 0.4482,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 2.72
+    },
+    {
+      "question": "If I take a complimentary Priority Mail carton, can I mail it with a different service?",
+      "expected": "supplies",
+      "bm25": [
+        "supplies",
+        "start",
+        "box-keys"
+      ],
+      "vector": [
+        "supplies",
+        "cancel",
+        "periodicals"
+      ],
+      "hybrid": [
+        "supplies",
+        "cancel",
+        "periodicals"
+      ],
+      "cosine": 0.5212,
+      "citation": "supplies",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "USPS offers Priority Mail boxes and envelopes for free. Using a Priority Mail box requires paying for Priority Mail service.",
+      "highlight": null,
+      "ms": 15.75
+    },
+    {
+      "question": "I have a food scale at home. Will that work to figure out the shipping weight?",
+      "expected": "weigh",
+      "bm25": [
+        "weigh",
+        "pickup",
+        "intercept"
+      ],
+      "vector": [
+        "weigh",
+        "pickup",
+        "returns"
+      ],
+      "hybrid": [
+        "weigh",
+        "pickup",
+        "label-qr"
+      ],
+      "cosine": 0.5862,
+      "citation": "weigh",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "Use a kitchen or postage scale for shipments priced by weight. You can also have the parcel weighed at a Post Office.",
+      "highlight": null,
+      "ms": 20.34
+    },
+    {
+      "question": "When is a Click-N-Ship return label charged to my account?",
+      "expected": "returns",
+      "bm25": [
+        "returns",
+        "ship-again",
+        "label-pdf"
+      ],
+      "vector": [
+        "returns",
+        "periodicals",
+        "pickup"
+      ],
+      "hybrid": [
+        "returns",
+        "ship-again",
+        "label-pdf"
+      ],
+      "cosine": 0.8414,
+      "citation": "returns",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": true,
+      "text": "You can print a Click-N-Ship return label for free. USPS charges for that label when it is used.",
+      "highlight": null,
+      "ms": 16.97
+    },
+    {
+      "question": "Can I pay for postage with a store gift card?",
+      "expected": null,
+      "bm25": [
+        "box-keys",
+        "weigh",
+        "periodicals"
+      ],
+      "vector": [
+        "periodicals",
+        "supplies",
+        "pickup"
+      ],
+      "hybrid": [
+        "periodicals",
+        "weigh",
+        "intercept-cost"
+      ],
+      "cosine": 0.4037,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 1.63
+    },
+    {
+      "question": "What happens to my Informed Delivery photos after 90 days?",
+      "expected": null,
+      "bm25": [
+        "lost-start",
+        "alerts",
+        "dashboard"
+      ],
+      "vector": [
+        "hold-length",
+        "periodicals",
+        "lost-updates"
+      ],
+      "hybrid": [
+        "hold-length",
+        "preview",
+        "periodicals"
+      ],
+      "cosine": 0.4675,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 1.56
+    },
+    {
+      "question": "Is there a way to get a refund if Priority Mail arrives late?",
+      "expected": null,
+      "bm25": [
+        "supplies",
+        "alerts",
+        "label-pdf"
+      ],
+      "vector": [
+        "hold-schedule",
+        "redirect",
+        "periodicals"
+      ],
+      "hybrid": [
+        "supplies",
+        "hold-schedule",
+        "redirect"
+      ],
+      "cosine": 0.4201,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 1.9
+    },
+    {
+      "question": "What are the dimensions of the biggest PO Box in inches?",
+      "expected": null,
+      "bm25": [
+        "box-large",
+        "box-terms",
+        "box-keys"
+      ],
+      "vector": [
+        "box-large",
+        "box-terms",
+        "box-keys"
+      ],
+      "hybrid": [
+        "box-large",
+        "box-terms",
+        "box-keys"
+      ],
+      "cosine": 0.5032,
+      "citation": "box-large",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": false,
+      "text": "For an oversized PO Box delivery, look for a counter pickup slip or instructions for a secure parcel locker.",
+      "highlight": null,
+      "ms": 20.5
+    },
+    {
+      "question": "What's the maximum weight I can send to Germany?",
+      "expected": null,
+      "bm25": [
+        "weigh",
+        "lost-updates",
+        "label-qr"
+      ],
+      "vector": [
+        "weigh",
+        "box-large",
+        "intercept"
+      ],
+      "hybrid": [
+        "weigh",
+        "box-large",
+        "intercept"
+      ],
+      "cosine": 0.3622,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 1.74
+    },
+    {
+      "question": "My key snapped in my PO Box lock. Will they replace it for free?",
+      "expected": null,
+      "bm25": [
+        "box-large",
+        "box-terms",
+        "box-keys"
+      ],
+      "vector": [
+        "box-keys",
+        "box-large",
+        "supplies"
+      ],
+      "hybrid": [
+        "box-keys",
+        "box-large",
+        "box-terms"
+      ],
+      "cosine": 0.4746,
+      "citation": "box-keys",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": false,
+      "text": "Reserve and pay for a PO Box online, then take the completed application and two forms of identification to that Post Office to receive keys or a combination.",
+      "highlight": null,
+      "ms": 14.51
+    },
+    {
+      "question": "I forgot my USPS password. Can you get me back into my account?",
+      "expected": null,
+      "bm25": [
+        "hold-account",
+        "redirect",
+        "signature"
+      ],
+      "vector": [
+        "cancel",
+        "notify",
+        "signature"
+      ],
+      "hybrid": [
+        "hold-account",
+        "signature",
+        "redirect"
+      ],
+      "cosine": 0.4056,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 2.04
+    },
+    {
+      "question": "My flight leaves tomorrow. Can you put my mail on hold for me?",
+      "expected": null,
+      "bm25": [
+        "hold-length",
+        "hold-account",
+        "hold-schedule"
+      ],
+      "vector": [
+        "hold-schedule",
+        "hold-length",
+        "hold-account"
+      ],
+      "hybrid": [
+        "hold-schedule",
+        "hold-length",
+        "hold-account"
+      ],
+      "cosine": 0.5474,
+      "citation": "hold-schedule",
+      "method": "evidence_fallback",
+      "reason": null,
+      "correct_citation": false,
+      "text": "You can schedule Hold Mail up to 30 days ahead. For a Monday through Saturday start, submit by 3 a.m. Eastern on the requested day.",
+      "highlight": null,
+      "ms": 39.53
+    },
+    {
+      "question": "Can I schedule a free home pickup for a DHL return?",
+      "expected": null,
+      "bm25": [
+        "pickup",
+        "returns",
+        "redirect"
+      ],
+      "vector": [
+        "pickup",
+        "redirect",
+        "supplies"
+      ],
+      "hybrid": [
+        "pickup",
+        "redirect",
+        "returns"
+      ],
+      "cosine": 0.4828,
+      "citation": null,
+      "method": "abstained",
+      "reason": "outside_scope",
+      "correct_citation": null,
+      "text": "I can explain general USPS guidance, but I can\u2019t access accounts, track a live shipment, or check other carriers. Please use the relevant provider\u2019s site.",
+      "highlight": null,
+      "ms": 1.84
+    },
+    {
+      "question": "How do I get a transit pass for the subway?",
+      "expected": null,
+      "bm25": [
+        "intercept",
+        "alerts",
+        "label-pdf"
+      ],
+      "vector": [
+        "pickup",
+        "intercept",
+        "redirect"
+      ],
+      "hybrid": [
+        "intercept",
+        "pickup",
+        "redirect"
+      ],
+      "cosine": 0.2854,
+      "citation": null,
+      "method": "abstained",
+      "reason": "insufficient_evidence",
+      "correct_citation": null,
+      "text": "I couldn\u2019t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+      "highlight": null,
+      "ms": 1.64
+    }
+  ]
+}
