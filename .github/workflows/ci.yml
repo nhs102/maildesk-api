@@ -27,7 +27,7 @@ jobs:
       - run: ruff check app scripts evaluation tests
       - run: ruff format --check app scripts evaluation tests
       - run: python -m pytest tests/test_api.py -q
-      - run: python scripts/download_models.py
+      - run: python scripts/download_models.py --compress
       - run: RUN_INTEGRATION=1 python -m pytest tests/test_integration.py -q
       - run: python -m evaluation.run --out dev-report.json --compare evaluation/results.json
       - run: python -m evaluation.run --split challenge --out challenge-report.json --compare evaluation/challenge_results.json

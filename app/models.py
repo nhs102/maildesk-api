@@ -1,10 +1,14 @@
 """Small CPU models, loaded from disk. No user text leaves the process."""
 
+import gzip
+import hashlib
 from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
+
+from scripts.download_models import MODELS
 
 
 def session(path: Path) -> ort.InferenceSession:
@@ -13,7 +17,15 @@ def session(path: Path) -> ort.InferenceSession:
     options.enable_mem_pattern = False
     options.intra_op_num_threads = 1
     options.inter_op_num_threads = 1
-    return ort.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
+    source = str(path)
+    if not path.is_file() and path.with_suffix(".onnx.gz").is_file():
+        # Restore the exact bytes in memory on first load, including on read-only hosts.
+        with gzip.open(path.with_suffix(".onnx.gz"), "rb") as packed:
+            source = packed.read()
+        digest = MODELS[path.parent.name][1]["onnx/" + path.name]
+        if hashlib.sha256(source).hexdigest() != digest:
+            raise ValueError("Packed model checksum mismatch")
+    return ort.InferenceSession(source, options, providers=["CPUExecutionProvider"])
 
 
 class Encoder:
