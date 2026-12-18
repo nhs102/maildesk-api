@@ -12,6 +12,7 @@ from typing import Protocol
 import numpy as np
 
 DATA = Path(__file__).resolve().parents[1] / "data"
+LEXICAL_WEIGHT = 0.15
 STOP_WORDS = frozenset(
     """
 a an are as at be by can could did do does for from has have how i if in is it may me
@@ -46,7 +47,15 @@ def fingerprint(articles):
 
 
 def tokens(text):
-    return [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in STOP_WORDS]
+    # Keep common plural variants together (bank/banks, parcel/parcels).
+    terms = re.findall(r"[a-z0-9]+", text.lower())
+    return [
+        t.removesuffix("s")
+        if len(t) > 4 and not t.endswith(("ss", "us", "is", "ous"))
+        else t
+        for t in terms
+        if t not in STOP_WORDS
+    ]
 
 
 class BM25:
@@ -95,12 +104,22 @@ def read_index(articles):
     return vectors
 
 
+@dataclass(frozen=True)
+class Candidate:
+    id: str
+    title: str
+    cosine: float
+    lexical_bonus: float
+    score: float
+
+
 @dataclass
 class Ranking:
     lexical: list[Article]
     dense: list[Article]
     combined: list[Article]
     confidence: float
+    candidates: tuple[Candidate, ...] = ()
 
 
 class Retriever:
@@ -114,7 +133,8 @@ class Retriever:
         lexical = self.bm25.score(question)
         sims = self.index.scores(self.encoder.embed([question])[0])
         # BM25 can break close semantic ties. It cannot bypass the cosine cutoff.
-        hybrid = sims + 0.10 * lexical / max(lexical.max(), 1.0)
+        bonus = LEXICAL_WEIGHT * lexical / max(lexical.max(), 1.0)
+        hybrid = sims + bonus
 
         def top(scores):
             return [
@@ -123,5 +143,17 @@ class Retriever:
                 if scores[i] > 0
             ]
 
-        chosen = int(np.argmax(hybrid))
-        return Ranking(top(lexical), top(sims), top(hybrid), float(sims[chosen]))
+        order = np.argsort(-hybrid, kind="stable")[:3]
+        candidates = tuple(
+            Candidate(
+                self.articles[i].id,
+                self.articles[i].title,
+                float(sims[i]),
+                float(bonus[i]),
+                float(hybrid[i]),
+            )
+            for i in order
+        )
+        return Ranking(
+            top(lexical), top(sims), top(hybrid), candidates[0].cosine, candidates
+        )

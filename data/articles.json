@@ -7,8 +7,8 @@
   },
   {
     "id": "start",
-    "title": "When address changes take effect",
-    "passage": "Allow at least 7 to 10 business days after approval for a change of address to take effect. Submit your request and verify your identity ahead of the move.",
+    "title": "Set up mail forwarding with a change of address",
+    "passage": "To forward mail, submit a change of address and verify your identity before you move. Allow at least 7 to 10 business days after approval for the change to take effect.",
     "url": "https://www.usps.com/manage/forward.htm"
   },
   {
@@ -49,7 +49,7 @@
   },
   {
     "id": "hold-schedule",
-    "title": "Scheduling a mail hold in advance",
+    "title": "Advance scheduling and same-day deadlines for a vacation hold",
     "passage": "You can schedule Hold Mail up to 30 days ahead. For a Monday through Saturday start, submit by 3 a.m. Eastern on the requested day.",
     "url": "https://www.usps.com/manage/hold-mail.htm"
   },
@@ -133,8 +133,8 @@
   },
   {
     "id": "lost-updates",
-    "title": "What happens after filing a missing mail request",
-    "passage": "USPS emails a confirmation and periodic progress updates. Recovered mail goes to the address you supplied when it is safe to forward.",
+    "title": "Progress updates during a missing mail search",
+    "passage": "USPS emails a confirmation and periodic progress updates. Recovered mail goes to the address you supplied when it is safe to send.",
     "url": "https://www.usps.com/help/missing-mail.htm"
   },
   {

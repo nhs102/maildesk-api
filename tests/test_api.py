@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import create_app
-from app.search import BM25, MemoryIndex, Ranking, corpus, read_index
+from app.search import BM25, MemoryIndex, Ranking, Retriever, corpus, read_index, tokens
 from app.service import Desk, grounded_answer
 
 ROWS = corpus()
@@ -28,6 +28,7 @@ def test_answer(client):
     )
     assert result.status_code == 200
     body = result.json()
+    assert "trace" not in body
     assert body["method"] == "model_extract"
     assert body["sources"][0]["url"] == ROWS[0].url
     assert body["answer"] == ROWS[0].passage
@@ -146,8 +147,73 @@ def test_model_extract_keeps_qualifiers():
     passage = "USPS provides free boxes. Using this box requires Priority Mail postage."
     assert grounded_answer("free boxes", passage) == (
         passage,
+        "evidence_fallback",
+        None,
+    )
+    assert grounded_answer(
+        "Using this box requires Priority Mail postage", passage
+    ) == (
+        passage,
         "model_extract",
-        "free boxes",
+        "Using this box requires Priority Mail postage",
     )
     assert grounded_answer("free", passage)[1] == "evidence_fallback"
     assert grounded_answer("always free boxes", passage)[1] == "evidence_fallback"
+
+
+@pytest.mark.parametrize(
+    "q,reason",
+    [
+        ("What does it cost to rent a PO Box?", "price_not_covered"),
+        ("How much does shipping a parcel cost?", "price_not_covered"),
+        ("Where is my shipment?", "outside_scope"),
+    ],
+)
+def test_scope_filters_prevent_inference(client, q, reason):
+    api, _, gen = client
+    body = api.post("/answer?explain=true", json={"question": q}).json()
+    assert body["reason"] == reason
+    assert body["sources"] == []
+    assert body["trace"]["generator_called"] is False
+    gen.generate.assert_not_called()
+
+
+def test_explanation_reconstructs_real_ranking():
+    vectors = read_index(ROWS)
+    encoder = Mock()
+    encoder.embed.return_value = vectors[7:8]
+    search = Retriever(ROWS, encoder, MemoryIndex(vectors))
+    gen = Mock()
+    gen.generate.return_value = "3 to 30 days"
+    with TestClient(create_app("memory", Desk(search, gen))) as api:
+        body = api.post(
+            "/answer?explain=true", json={"question": "Vacation mail hold duration"}
+        ).json()
+        trace = body["trace"]
+        assert trace["generator_called"]
+        hits = trace["candidates"]
+        assert len(hits) == 3
+        assert hits[0]["id"] == body["sources"][0]["id"] == "hold-length"
+        assert hits[0]["cosine"] >= trace["min_cosine"]
+        assert [h["score"] for h in hits] == sorted(
+            (h["score"] for h in hits), reverse=True
+        )
+        for hit in hits:
+            assert hit["score"] == pytest.approx(hit["cosine"] + hit["lexical_bonus"])
+            assert 0 <= hit["lexical_bonus"] <= trace["max_lexical_bonus"] + 1e-9
+        body = api.post(
+            "/answer", json={"question": "How long will USPS hold my parcel?"}
+        ).json()
+        assert body["reason"] == "parcel_hold"
+        assert gen.generate.call_count == 1
+
+
+def test_plural_and_partial_highlights():
+    assert tokens("banks and parcels") == tokens("bank and parcel")
+    assert tokens("address") == ["address"]
+    assert (
+        grounded_answer(
+            "a kitchen or postage scale", "Use a kitchen or postage scale."
+        )[2]
+        is None
+    )

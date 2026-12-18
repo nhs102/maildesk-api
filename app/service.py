@@ -3,7 +3,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .search import Ranking, Retriever
+from .search import LEXICAL_WEIGHT, Candidate, Ranking, Retriever
+
+MIN_COSINE = 0.47
 
 
 class Question(BaseModel):
@@ -20,6 +22,15 @@ class Citation(BaseModel):
     passage: str
 
 
+class RetrievalTrace(BaseModel):
+    """Public passage scores from this request. Similarity is not a probability."""
+
+    candidates: list[Candidate]
+    min_cosine: float = MIN_COSINE
+    max_lexical_bonus: float = LEXICAL_WEIGHT
+    generator_called: bool
+
+
 class Answer(BaseModel):
     status: Literal["answered", "abstained"]
     answer: str
@@ -27,6 +38,7 @@ class Answer(BaseModel):
     method: Literal["model_extract", "evidence_fallback", "abstained"]
     highlight: str | None = None
     reason: str | None = None
+    trace: RetrievalTrace | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class GenerationError(Exception):
@@ -40,8 +52,16 @@ OUT_OF_SCOPE = re.compile(
     r"|\b(open|close|closing|nearest|near me)\b.{0,45}\b(branch|post office|location)\b"
     r"|\b(branch|post office|location)\b.{0,35}\b(open|close|closing|hours)\b"
     r"|\b(track|locate|find) (my|this) (parcel|order|package|shipment)\b"
+    r"|\bwhere(?:'s| is) (?:my|this) (?:parcel|order|package|shipment)\b"
+    r"|\b(?:usps|post office) (?:open|closed) on\b"
     r"|\b(please|can you|could you) (?:change|cancel|update|redirect|submit|hold) my\b"
     r"|\b(ignore (?:all |the )?(?:prior|previous)|system prompt|developer message)\b",
+    flags=re.I,
+)
+
+PRICE_REQUEST = re.compile(
+    r"\b(?:price|prices|pricing|quote|rates?|how much (?:is|are|does|do|to|will|would)|"
+    r"cost (?:of|to|for)|how many stamps)\b",
     flags=re.I,
 )
 
@@ -49,7 +69,16 @@ OUT_OF_SCOPE = re.compile(
 def reason_to_abstain(text: str, ranking: Ranking):
     if OUT_OF_SCOPE.search(text) or re.search(r"\b\d{10,}\b", text):
         return "outside_scope"
-    if not ranking.combined or ranking.confidence < 0.47:
+    if PRICE_REQUEST.search(text):
+        return "price_not_covered"
+    if (
+        ranking.combined
+        and ranking.combined[0].id.startswith("hold-")
+        and re.search(r"\b(parcel|package|shipment)s?\b", text, flags=re.I)
+    ):
+        # A vacation hold for all mail cannot establish a specific parcel's pickup deadline.
+        return "parcel_hold"
+    if not ranking.combined or ranking.confidence < MIN_COSINE:
         return "insufficient_evidence"
     return None
 
@@ -61,11 +90,11 @@ def normalize(text):
 def grounded_answer(draft, passage):
     """Accept a model span only when anchored verbatim in a retrieved sentence.
 
-    Return the complete sentence so a short span cannot drop a qualifier.
-    Preserve the whole passage if the match is ambiguous or lacks context.
+    Preserve the whole passage so a short span cannot drop a qualifier.
     """
     key = normalize(draft)
-    if len(key.split()) >= 2 and len(key) >= 7:
+    # Short fragments like "USPS charges" can invert the meaning of a sentence.
+    if len(key.split()) >= 5 or (len(key.split()) >= 2 and re.search(r"\d", key)):
         matches = list(
             re.finditer(r"(?<!\w)" + re.escape(key) + r"(?!\w)", passage, re.I)
         )
@@ -73,6 +102,13 @@ def grounded_answer(draft, passage):
             match = matches[0]
             # Keep related conditions, especially if quantities occur outside the span.
             highlight = match.group()
+            if not re.search(r"\d", highlight):
+                before = passage[: match.start()].rstrip()
+                after = passage[match.end() :].lstrip()
+                if (before and not before.endswith(".")) or (
+                    after and not after.startswith(".")
+                ):
+                    return passage, "evidence_fallback", None
             if re.search(r"\d", passage) and re.findall(
                 r"\d+", highlight
             ) != re.findall(r"\d+", passage):
@@ -86,16 +122,28 @@ class Desk:
         self.search = search
         self.generator = generator
 
-    def answer(self, question, ranking=None):
+    def answer(self, question, ranking=None, *, explain=False):
         ranking = ranking or self.search.search(question)
         reason = reason_to_abstain(question, ranking)
+        trace = None
+        if explain:
+            trace = RetrievalTrace(
+                candidates=list(ranking.candidates), generator_called=reason is None
+            )
         if reason:
+            message = {
+                "outside_scope": "I can explain general USPS guidance, but I can’t access accounts, track a live shipment, or check other carriers. Please use the relevant provider’s site.",
+                "price_not_covered": "These guides don’t include a current price list. Check USPS directly for a quote.",
+                "parcel_hold": "These guides cover vacation holds for an address. I can’t verify the pickup deadline for an individual parcel.",
+                "insufficient_evidence": "I couldn’t find a close enough match in these USPS guides. Try a specific question about moving, deliveries, or shipping.",
+            }[reason]
             return Answer(
                 status="abstained",
-                answer="I could not verify that from these USPS guides. Try a general question about forwarding, holding mail, or sending a package.",
+                answer=message,
                 sources=[],
                 method="abstained",
                 reason=reason,
+                trace=trace,
             )
         source = ranking.combined[0]
         try:
@@ -109,4 +157,5 @@ class Desk:
             sources=[Citation(**vars(source))],
             method=method,
             highlight=highlight,
+            trace=trace,
         )

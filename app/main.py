@@ -8,7 +8,7 @@ from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 
@@ -67,7 +67,7 @@ def create_app(backend=None, engine=None):
 
     app = FastAPI(
         title="Maildesk",
-        version="1.0.0",
+        version="1.1.0",
         lifespan=lifespan,
         description="Independent English-language Q&A demo based on public USPS guidance. Ask general questions only. Omit personal information and tracking numbers.",
     )
@@ -135,18 +135,28 @@ def create_app(backend=None, engine=None):
         "/answer",
         response_model=Answer,
         responses={
+            413: {
+                "description": "Request exceeds 4096 bytes or lacks a content length"
+            },
             429: {"description": "Inference workers are busy"},
             503: {"description": "Service unavailable"},
         },
     )
-    def answer(payload: Question, request: Request):
-        """Return a grounded answer with a citation or abstain when the evidence is inadequate."""
+    def answer(
+        payload: Question,
+        request: Request,
+        explain: bool = Query(
+            False,
+            description="Include ranked passages, score components and generator use.",
+        ),
+    ):
+        """Return a cited passage or explain why this request was declined."""
         if not capacity.acquire(blocking=False):
             raise HTTPException(
                 429, "Busy. Retry shortly.", headers={"Retry-After": "3"}
             )
         try:
-            result = get_desk().answer(payload.question)
+            result = get_desk().answer(payload.question, explain=explain)
             request.state.method = result.method
             return result
         except GenerationError as exc:
