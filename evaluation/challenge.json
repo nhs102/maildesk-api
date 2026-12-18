@@ -1,0 +1,162 @@
+[
+  {
+    "question": "I'm renting a place for the winter. Is eight months too long for a temporary address change?",
+    "expected": "temp-move"
+  },
+  {
+    "question": "My forwarding request was approved yesterday. Should my letters already be arriving at the new place?",
+    "expected": "start"
+  },
+  {
+    "question": "We’re moving with our two kids, all named Chen. Do we have to send four separate address changes?",
+    "expected": "family"
+  },
+  {
+    "question": "I'm leaving the States to live overseas. Where can I put in my new address?",
+    "expected": "verification"
+  },
+  {
+    "question": "I'm not moving after all. What do I need to cancel the forwarding I set up on the web?",
+    "expected": "cancel"
+  },
+  {
+    "question": "Will I keep getting my weekly magazine for the entire year after I relocate?",
+    "expected": "periodicals"
+  },
+  {
+    "question": "Once I've done the USPS paperwork, is it up to me to let my credit union know where I live?",
+    "expected": "notify"
+  },
+  {
+    "question": "I'll be out of town for 18 days. Can the carrier stop delivering until I'm back?",
+    "expected": "hold-length"
+  },
+  {
+    "question": "Our trip is two months away. Can I request a hold on our mail already?",
+    "expected": "hold-schedule"
+  },
+  {
+    "question": "Is it possible to put delivery on pause online without creating a login?",
+    "expected": "hold-account"
+  },
+  {
+    "question": "Does Informed Delivery let me look inside the letter or just see the envelope?",
+    "expected": "preview"
+  },
+  {
+    "question": "I'd rather get an SMS than an email when parcels are coming. Where do I choose that?",
+    "expected": "alerts"
+  },
+  {
+    "question": "A package is missing from my Informed Delivery screen. Can I add it myself if I have the number?",
+    "expected": "dashboard"
+  },
+  {
+    "question": "Is there a way to sign for an incoming delivery from my phone before it shows up?",
+    "expected": "signature"
+  },
+  {
+    "question": "I paid for a PO Box from my laptop. How do I get access to the actual box?",
+    "expected": "box-keys"
+  },
+  {
+    "question": "Could I lease a post office box for a single quarter instead of a whole year?",
+    "expected": "box-terms"
+  },
+  {
+    "question": "A shoebox won't go through my tiny rented mailbox slot. How would I collect it?",
+    "expected": "box-large"
+  },
+  {
+    "question": "I'm the recipient. Is it the shipper who has to request a Package Intercept?",
+    "expected": "intercept"
+  },
+  {
+    "question": "I mailed a parcel to the wrong place. If an intercept works, can I have it sent back to me?",
+    "expected": "redirect"
+  },
+  {
+    "question": "USPS couldn't stop my parcel in time. Am I still on the hook for the intercept fee?",
+    "expected": "intercept-cost"
+  },
+  {
+    "question": "My letter hasn't arrived and it's been five days since I sent it. Is it too early to report it missing?",
+    "expected": "lost-start"
+  },
+  {
+    "question": "Would a photo of what was in my lost parcel help the postal service search for it?",
+    "expected": "lost-evidence"
+  },
+  {
+    "question": "How will I hear back from USPS after filing a Missing Mail search?",
+    "expected": "lost-updates"
+  },
+  {
+    "question": "The store gave me a return barcode on my phone. Can someone at the post office print the label?",
+    "expected": "label-qr"
+  },
+  {
+    "question": "Where do I find the ID to turn my Label Broker code into a downloadable file?",
+    "expected": "label-pdf"
+  },
+  {
+    "question": "I send the same thing every Friday. Can I copy an old shipment in Click-N-Ship?",
+    "expected": "ship-again"
+  },
+  {
+    "question": "My parcel is sealed and the postage is paid. Can the mail carrier take it from my front door?",
+    "expected": "pickup"
+  },
+  {
+    "question": "If I take a complimentary Priority Mail carton, can I mail it with a different service?",
+    "expected": "supplies"
+  },
+  {
+    "question": "I have a food scale at home. Will that work to figure out the shipping weight?",
+    "expected": "weigh"
+  },
+  {
+    "question": "When is a Click-N-Ship return label charged to my account?",
+    "expected": "returns"
+  },
+  {
+    "question": "Can I pay for postage with a store gift card?",
+    "expected": null
+  },
+  {
+    "question": "What happens to my Informed Delivery photos after 90 days?",
+    "expected": null
+  },
+  {
+    "question": "Is there a way to get a refund if Priority Mail arrives late?",
+    "expected": null
+  },
+  {
+    "question": "What are the dimensions of the biggest PO Box in inches?",
+    "expected": null
+  },
+  {
+    "question": "What's the maximum weight I can send to Germany?",
+    "expected": null
+  },
+  {
+    "question": "My key snapped in my PO Box lock. Will they replace it for free?",
+    "expected": null
+  },
+  {
+    "question": "I forgot my USPS password. Can you get me back into my account?",
+    "expected": null
+  },
+  {
+    "question": "My flight leaves tomorrow. Can you put my mail on hold for me?",
+    "expected": null
+  },
+  {
+    "question": "Can I schedule a free home pickup for a DHL return?",
+    "expected": null
+  },
+  {
+    "question": "How do I get a transit pass for the subway?",
+    "expected": null
+  }
+]
