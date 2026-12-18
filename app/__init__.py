@@ -1,0 +1,1 @@
+"""Maildesk public information API."""

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+weights/
+.env*
+.DS_Store
+._*
+*.log
+coverage.xml
+.coverage
+build/
+*.tar.gz
+*.zip

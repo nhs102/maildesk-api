@@ -1,0 +1,182 @@
+[
+  {
+    "id": "temp-move",
+    "title": "Forwarding mail during a temporary move",
+    "passage": "A temporary change of address covers a move lasting 15 days to one year. Use a permanent change of address if you are relocating for good.",
+    "url": "https://www.usps.com/manage/forward.htm"
+  },
+  {
+    "id": "start",
+    "title": "When address changes take effect",
+    "passage": "Allow at least 7 to 10 business days after approval for a change of address to take effect. Submit your request and verify your identity ahead of the move.",
+    "url": "https://www.usps.com/manage/forward.htm"
+  },
+  {
+    "id": "family",
+    "title": "Changing an address for a household",
+    "passage": "Choose Family on the online change-of-address form when everyone moving shares a last name. The form also offers Individual and Business moves.",
+    "url": "https://www.usps.com/manage/forward.htm"
+  },
+  {
+    "id": "verification",
+    "title": "Changing an address in person",
+    "passage": "Visit a Post Office if online identity verification fails, you are moving abroad, or you are filing a change of address for another person.",
+    "url": "https://www.usps.com/manage/forward.htm"
+  },
+  {
+    "id": "cancel",
+    "title": "Modify or cancel mail forwarding",
+    "passage": "Use the confirmation code USPS emails after successful online verification to edit or cancel your change of address.",
+    "url": "https://www.usps.com/manage/forward.htm"
+  },
+  {
+    "id": "periodicals",
+    "title": "Magazine and newsletter forwarding",
+    "passage": "USPS forwards magazines and other periodicals at no charge for 60 days when the publisher has prepaid the full postage.",
+    "url": "https://www.usps.com/manage/forward.htm"
+  },
+  {
+    "id": "notify",
+    "title": "Notifying banks and other senders after moving",
+    "passage": "Update your address directly with banks, government agencies, and other senders. A USPS address change updates only postal records, and sensitive documents may be excluded from forwarding.",
+    "url": "https://www.usps.com/manage/forward.htm"
+  },
+  {
+    "id": "hold-length",
+    "title": "Vacation mail hold duration",
+    "passage": "USPS Hold Mail pauses delivery for 3 to 30 days. For a longer absence, consider forwarding your mail to another address.",
+    "url": "https://www.usps.com/manage/hold-mail.htm"
+  },
+  {
+    "id": "hold-schedule",
+    "title": "Scheduling a mail hold in advance",
+    "passage": "You can schedule Hold Mail up to 30 days ahead. For a Monday through Saturday start, submit by 3 a.m. Eastern on the requested day.",
+    "url": "https://www.usps.com/manage/hold-mail.htm"
+  },
+  {
+    "id": "hold-account",
+    "title": "Account and identity requirements for Hold Mail",
+    "passage": "Online Hold Mail requires a USPS.com account and identity verification. If you already verified through Informed Delivery for the same address, you can skip that step.",
+    "url": "https://www.usps.com/manage/hold-mail.htm"
+  },
+  {
+    "id": "preview",
+    "title": "Free previews of incoming envelopes",
+    "passage": "Informed Delivery shows grayscale images of the address side of eligible letter mail. Look in the daily email digest, app, or online dashboard.",
+    "url": "https://www.usps.com/manage/informed-delivery.htm"
+  },
+  {
+    "id": "alerts",
+    "title": "Package tracking alerts by text or email",
+    "passage": "Enable package tracking notifications in Informed Delivery settings to get shipment updates by text, email, or both.",
+    "url": "https://www.usps.com/manage/informed-delivery.htm"
+  },
+  {
+    "id": "dashboard",
+    "title": "Manage tracking numbers on the dashboard",
+    "passage": "Use the Informed Delivery dashboard to add USPS tracking numbers manually, view tracking history, or remove a package from your list.",
+    "url": "https://www.usps.com/manage/informed-delivery.htm"
+  },
+  {
+    "id": "signature",
+    "title": "Signing for eligible packages online",
+    "passage": "Personal Informed Delivery accounts can use USPS Electronic Signature Online to sign digitally for eligible incoming shipments. Check eligibility before relying on remote signature.",
+    "url": "https://www.usps.com/manage/welcome.htm"
+  },
+  {
+    "id": "box-keys",
+    "title": "Rent a PO Box and collect the keys",
+    "passage": "Reserve and pay for a PO Box online, then take the completed application and two forms of identification to that Post Office to receive keys or a combination.",
+    "url": "https://www.usps.com/manage/po-boxes.htm"
+  },
+  {
+    "id": "box-terms",
+    "title": "PO Box rental periods and sizes",
+    "passage": "PO Box rental terms are 3, 6, or 12 months. Most branches offer up to five box sizes depending on availability.",
+    "url": "https://www.usps.com/manage/po-boxes.htm"
+  },
+  {
+    "id": "box-large",
+    "title": "Parcels too large for a PO Box",
+    "passage": "For an oversized PO Box delivery, look for a counter pickup slip or instructions for a secure parcel locker.",
+    "url": "https://www.usps.com/manage/po-boxes.htm"
+  },
+  {
+    "id": "intercept",
+    "title": "Who can stop a shipment in transit",
+    "passage": "The sender or an authorized representative can request Package Intercept for eligible domestic items before they go out for delivery. USPS cannot guarantee interception.",
+    "url": "https://www.usps.com/manage/package-intercept.htm"
+  },
+  {
+    "id": "redirect",
+    "title": "Retail sender options for redirecting a parcel",
+    "passage": "Retail senders can request a return to sender or a hold for pickup at a Post Office through Package Intercept. Submit the request online with a USPS.com account.",
+    "url": "https://www.usps.com/manage/package-intercept.htm"
+  },
+  {
+    "id": "intercept-cost",
+    "title": "Failed package interception and charges",
+    "passage": "USPS charges nothing for an unsuccessful intercept. A successful intercept incurs a nonrefundable fee and any applicable postage.",
+    "url": "https://www.usps.com/manage/package-intercept.htm"
+  },
+  {
+    "id": "lost-start",
+    "title": "When to start a missing mail search",
+    "passage": "You can submit a Missing Mail search starting seven days after mailing. Check tracking first if the item has a tracking number.",
+    "url": "https://www.usps.com/help/missing-mail.htm"
+  },
+  {
+    "id": "lost-evidence",
+    "title": "Information needed to locate a lost parcel",
+    "passage": "For a Missing Mail search, provide sender and recipient addresses, mailing details, packaging type and size, and a description of the contents. Photos and tracking information can help identify it.",
+    "url": "https://www.usps.com/help/missing-mail.htm"
+  },
+  {
+    "id": "lost-updates",
+    "title": "What happens after filing a missing mail request",
+    "passage": "USPS emails a confirmation and periodic progress updates. Recovered mail goes to the address you supplied when it is safe to forward.",
+    "url": "https://www.usps.com/help/missing-mail.htm"
+  },
+  {
+    "id": "label-qr",
+    "title": "Print a shipping label without a printer",
+    "passage": "Show your Label Broker QR code at a participating Post Office counter or kiosk for free printing. Label Delivery can instead send a physical label for a fee.",
+    "url": "https://www.usps.com/ship/label-broker.htm"
+  },
+  {
+    "id": "label-pdf",
+    "title": "Download a prepaid return label as a PDF",
+    "passage": "Enter the Label Broker ID printed below the QR code and your ZIP Code on the Label Broker site. Select Download Label to get a PDF for home printing.",
+    "url": "https://www.usps.com/ship/label-broker.htm"
+  },
+  {
+    "id": "ship-again",
+    "title": "Repeat shipments in Click-N-Ship",
+    "passage": "In Click-N-Ship, open Shipping History and choose Ship Again to reuse the details of a past shipment.",
+    "url": "https://www.usps.com/ship/online-shipping.htm"
+  },
+  {
+    "id": "pickup",
+    "title": "Shipping a prepaid package from home",
+    "passage": "After attaching the prepaid shipping label, schedule a free pickup for eligible parcels or drop them at a Post Office.",
+    "url": "https://www.usps.com/ship/online-shipping.htm"
+  },
+  {
+    "id": "supplies",
+    "title": "Free Priority Mail packaging",
+    "passage": "USPS offers Priority Mail boxes and envelopes for free. Using a Priority Mail box requires paying for Priority Mail service.",
+    "url": "https://www.usps.com/ship/packages.htm"
+  },
+  {
+    "id": "weigh",
+    "title": "Weigh a parcel before shipping",
+    "passage": "Use a kitchen or postage scale for shipments priced by weight. You can also have the parcel weighed at a Post Office.",
+    "url": "https://www.usps.com/ship/packages.htm"
+  },
+  {
+    "id": "returns",
+    "title": "When return labels are billed",
+    "passage": "You can print a Click-N-Ship return label for free. USPS charges for that label when it is used.",
+    "url": "https://www.usps.com/ship/online-shipping.htm"
+  }
+]

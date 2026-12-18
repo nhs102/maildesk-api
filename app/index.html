@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maildesk · U.S. mail questions</title>
+<meta name="description" content="Ask a general question about moving, deliveries or shipping. Explore a FastAPI retrieval demo with citations.">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.55 system-ui,sans-serif;color:#152f46;background:#f6f5ef;--blue:#154f74;--rust:#ae3d24;--rule:#c8d1d2}
+body{margin:0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{border-bottom:1px solid var(--rule);padding:22px 0}
+.wrap{max-width:970px;width:89%;margin:auto}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
+nav{display:flex;gap:22px;font-size:.88rem}
+.logo{display:flex;gap:10px;align-items:center;font-weight:750;font-size:1.25rem;letter-spacing:-.045em}
+.mark{display:inline-grid;align-content:center;justify-items:end;gap:3px;width:34px;transform:skew(-24deg)}
+.mark i{height:5px;width:100%;background:var(--rust)}.mark i+i{width:78%}.mark i+i+i{width:55%}
+main{max-width:730px;margin:clamp(40px,8vh,84px) auto}
+h1{margin:0;font:normal clamp(2.6rem,6.3vw,4.5rem)/1.05 Georgia,serif;letter-spacing:-.05em}
+.sub{color:#465c6b;margin:15px 0 28px;font-size:1.04rem}
+form{border:1px solid #a3b4bd;background:white;border-radius:14px;padding:20px;box-shadow:0 3px 0 #162c4111}
+form:focus-within{outline:2px solid #2b658a;outline-offset:2px}
+textarea{display:block;border:0;resize:vertical;color:inherit;font:inherit;font-size:1.17rem;background:transparent;outline:none;width:100%;min-height:76px}
+textarea::placeholder{color:#6a7882}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:14px}
+small,footer{color:#536571;font-size:.81rem}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{opacity:.55;cursor:progress}
+#ask{flex:none;background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 18px;font-weight:600}
+#ask:hover{background:#0c3954}
+#result{border-left:3px solid var(--rust);padding:0 0 0 20px;margin:30px 0;outline:none}
+#result p{margin:7px 0 10px;font-size:1.14rem;line-height:1.65}
+mark{background:#fbdfaa;color:inherit}
+h2{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;color:var(--rust);margin:0}
+section{margin:35px 0 0}
+.examples h2{margin-bottom:12px}
+.examples button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:13px 0;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--rule)}
+.examples button::after{content:'↗';color:var(--blue)}
+.examples button:hover{color:var(--rust)}
+footer{padding:18px 0 30px;border-top:1px solid var(--rule);flex-wrap:wrap}
+@media(max-width:530px){main{margin:32px auto}form{padding:14px}small{font-size:.75rem}#ask{padding:10px 14px}nav{gap:13px}.sub{font-size:.96rem}footer{gap:5px}textarea{font-size:1.02rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Maildesk</div>
+<nav><a href="/docs">API docs</a><a href="https://github.com/nhs102/maildesk-api">GitHub</a></nav></header>
+<main>
+<h1>Ask about U.S. mail</h1>
+<p class="sub">Get an answer with a source from public USPS guides on moving, deliveries and shipping.</p>
+<form>
+<textarea id="question" aria-label="Your question in English" maxlength="400" minlength="4" rows="3" required placeholder="How long can USPS hold my mail while I’m away?"></textarea>
+<div class="controls"><small>Leave out addresses, tracking numbers and other personal details.</small><button id="ask">Ask &nbsp; →</button></div>
+</form>
+<section id="result" aria-live="polite" tabindex="-1" hidden><h2></h2><p></p><a target="_blank" rel="noopener noreferrer" hidden></a></section>
+<section class="examples"><h2>Try a question</h2>
+<button>How long can USPS hold my mail?</button>
+<button>What happens if a package is too big for my PO Box?</button>
+<button>Can I print a shipping label without a printer?</button>
+</section>
+</main>
+<footer><span>Independent portfolio demo by Shawn Nam. No affiliation with USPS.</span><a href="https://github.com/nhs102/maildesk-api#evaluation">Evaluation results</a></footer>
+</div>
+<script>
+const form=document.querySelector('form'),input=document.querySelector('textarea'),result=document.querySelector('#result');
+const title=result.querySelector('h2'),answer=result.querySelector('p'),source=result.querySelector('a');
+for(const b of document.querySelectorAll('.examples button')){
+ b.onclick=()=>{ input.value=b.textContent; form.requestSubmit() }
+}
+input.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!input.disabled){e.preventDefault();form.requestSubmit()}
+});
+form.onsubmit=async e=>{
+ e.preventDefault();
+ if(input.disabled)return;
+ result.hidden=false;source.hidden=true;title.textContent='Looking up guidance…';answer.textContent='';
+ const question=input.value.trim();
+ if(question.length<4){title.textContent='Add a little more detail';return}
+ document.querySelectorAll('button,textarea').forEach(el=>el.disabled=true);
+ try{
+  const response=await fetch('/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),signal:AbortSignal.timeout(60000)});
+  if(!response.ok)throw new Error('Unavailable');
+  const data=await response.json();
+  title.textContent=data.status==='answered'?'From the guides':'Outside these guides';
+  const at=data.highlight?data.answer.indexOf(data.highlight):-1;
+  if(at>=0){
+    const m=document.createElement('mark');m.textContent=data.highlight;
+    answer.replaceChildren(data.answer.slice(0,at),m,data.answer.slice(at+data.highlight.length));
+  }else answer.textContent=data.answer;
+  if(data.sources.length){
+    source.hidden=false;source.href=data.sources[0].url;source.textContent='USPS · '+data.sources[0].title+' ↗';
+  }
+ }catch(error){title.textContent='Service unavailable';answer.textContent='Please try again in a moment.'}
+ finally{document.querySelectorAll('button,textarea').forEach(el=>el.disabled=false);result.focus({preventScroll:true});result.scrollIntoView({block:'nearest'})}
+};
+</script>
+</body>
+</html>

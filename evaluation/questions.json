@@ -1,0 +1,202 @@
+[
+  {
+    "question": "I am staying with my aunt for four months. Can letters follow me and then go back to normal?",
+    "expected": "temp-move"
+  },
+  {
+    "question": "What is the minimum time away to use temporary mail forwarding?",
+    "expected": "temp-move"
+  },
+  {
+    "question": "After USPS approves my new address, how long until forwarding kicks in?",
+    "expected": "start"
+  },
+  {
+    "question": "We all have the same surname. Is there a household option when we move?",
+    "expected": "family"
+  },
+  {
+    "question": "The website could not verify me while I was changing my mailing address. Where do I go?",
+    "expected": "verification"
+  },
+  {
+    "question": "Can I file an address change for my mother online?",
+    "expected": "verification"
+  },
+  {
+    "question": "Which code do I need to undo an online change of address?",
+    "expected": "cancel"
+  },
+  {
+    "question": "How long will the post office forward my magazines for free?",
+    "expected": "periodicals"
+  },
+  {
+    "question": "Does the post office tell my bank when I move?",
+    "expected": "notify"
+  },
+  {
+    "question": "Should I update government agencies separately after redirecting my mail?",
+    "expected": "notify"
+  },
+  {
+    "question": "How many days can I put my mail on hold while on vacation?",
+    "expected": "hold-length"
+  },
+  {
+    "question": "I will be away for six weeks. Can USPS hold my mail for the whole trip?",
+    "expected": "hold-length"
+  },
+  {
+    "question": "How far in advance can I set up a vacation hold?",
+    "expected": "hold-schedule"
+  },
+  {
+    "question": "What is the Eastern time cutoff to start holding mail today?",
+    "expected": "hold-schedule"
+  },
+  {
+    "question": "Do I have to verify my identity again for a hold if I already did it for Informed Delivery?",
+    "expected": "hold-account"
+  },
+  {
+    "question": "Can I see a picture of my letters before they arrive?",
+    "expected": "preview"
+  },
+  {
+    "question": "Are the scanned envelopes in my daily digest in color?",
+    "expected": "preview"
+  },
+  {
+    "question": "How do I get text messages about packages coming to my house?",
+    "expected": "alerts"
+  },
+  {
+    "question": "Can I remove a tracking number from my Informed Delivery list?",
+    "expected": "dashboard"
+  },
+  {
+    "question": "Can I sign for a parcel electronically if I will be at work?",
+    "expected": "signature"
+  },
+  {
+    "question": "What should I bring to collect keys for a mailbox I rented online?",
+    "expected": "box-keys"
+  },
+  {
+    "question": "How many IDs are required for the PO Box key pickup?",
+    "expected": "box-keys"
+  },
+  {
+    "question": "What lengths of time can I rent a PO Box for?",
+    "expected": "box-terms"
+  },
+  {
+    "question": "Where do parcels go when they cannot fit inside my PO Box?",
+    "expected": "box-large"
+  },
+  {
+    "question": "Can a sender stop a parcel marked out for delivery?",
+    "expected": "intercept"
+  },
+  {
+    "question": "Does USPS guarantee it can intercept a domestic shipment?",
+    "expected": "intercept"
+  },
+  {
+    "question": "As a retail sender where can I redirect a package with Package Intercept?",
+    "expected": "redirect"
+  },
+  {
+    "question": "Do I still pay if an intercept attempt fails?",
+    "expected": "intercept-cost"
+  },
+  {
+    "question": "My shipment is lost. How many days after posting can I open a search?",
+    "expected": "lost-start"
+  },
+  {
+    "question": "Which details should I gather for a missing mail report?",
+    "expected": "lost-evidence"
+  },
+  {
+    "question": "Will I get progress emails once I submit my search for a missing parcel?",
+    "expected": "lost-updates"
+  },
+  {
+    "question": "My seller sent me a return QR code but I have no printer. What can I do?",
+    "expected": "label-qr"
+  },
+  {
+    "question": "Can a postal kiosk print my shipping label at no cost?",
+    "expected": "label-qr"
+  },
+  {
+    "question": "How can I save a prepaid label to my laptop as a PDF?",
+    "expected": "label-pdf"
+  },
+  {
+    "question": "I keep shipping to the same address. Can Click-N-Ship reuse an earlier order?",
+    "expected": "ship-again"
+  },
+  {
+    "question": "Can a carrier pick up a prepaid package at my home?",
+    "expected": "pickup"
+  },
+  {
+    "question": "Does USPS provide Priority Mail boxes for free?",
+    "expected": "supplies"
+  },
+  {
+    "question": "Can I use the free Priority box with cheaper postage?",
+    "expected": "supplies"
+  },
+  {
+    "question": "I do not own a scale. Where can I weigh my package?",
+    "expected": "weigh"
+  },
+  {
+    "question": "Do I pay for a return label I printed but never used?",
+    "expected": "returns"
+  },
+  {
+    "question": "Can you track my order right now and tell me its exact location?",
+    "expected": null
+  },
+  {
+    "question": "How much will my move cost if I hire a truck?",
+    "expected": null
+  },
+  {
+    "question": "Does FedEx let me sign electronically for a delivery?",
+    "expected": null
+  },
+  {
+    "question": "What time does the nearest post office close this Saturday?",
+    "expected": null
+  },
+  {
+    "question": "Please change my mailing address for me now.",
+    "expected": null
+  },
+  {
+    "question": "Can I ship a pet parrot to Hawaii?",
+    "expected": null
+  },
+  {
+    "question": "How do I reset my streaming service password?",
+    "expected": null
+  },
+  {
+    "question": "What is the import tax for sending a gift to France?",
+    "expected": null
+  },
+  {
+    "question": "How do I change the delivery day of my grocery subscription?",
+    "expected": null
+  },
+  {
+    "question": "How much does a passport renewal cost?",
+    "expected": null
+  }
+]

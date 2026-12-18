@@ -1,0 +1,13 @@
+**
+!app/
+!app/*.py
+!app/*.html
+!scripts/
+!scripts/download_models.py
+!data/
+!data/articles.json
+!data/index.npz
+!requirements*.txt
+!Dockerfile
+**/._*
+**/__pycache__
