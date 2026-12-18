@@ -2,14 +2,16 @@
 
 [![Maildesk CI](https://github.com/nhs102/maildesk-api/actions/workflows/ci.yml/badge.svg)](https://github.com/nhs102/maildesk-api/actions/workflows/ci.yml)
 
+[Live demo](https://maildesk-api.vercel.app/) · [Interactive API docs](https://maildesk-api.vercel.app/docs) · [Evaluation](#evaluation) · [CI runs](https://github.com/nhs102/maildesk-api/actions)
+
 A FastAPI support API for people moving homes, pausing mail, or shipping packages in the United States. Ask a question in English and get a short answer, a source link, and a signal when the available evidence is weak. This is an independent portfolio demo. It cannot access a postal account or track a parcel.
 
 ## Try it
 
-Send a request to a local instance. The interactive API reference is available at `/docs`, and the query form lives at `/`.
+Pick an example in the [live demo](https://maildesk-api.vercel.app/) or send a request directly. The first request can take a few seconds while the models load.
 
 ```sh
-curl -sS http://localhost:8000/answer \
+curl -sS https://maildesk-api.vercel.app/answer \
   -H 'Content-Type: application/json' \
   -d '{"question":"How long can USPS hold my mail?"}'
 ```
@@ -39,6 +41,8 @@ This is a synthetic development set of 40 answerable and 10 unsupported question
 
 The hybrid pipeline produced **36 correct citations in 39 answered requests** (92.3% citation precision). It answered 39 of 40 supported questions and abstained on all 10 unsupported ones. A citation counts when both article ID and URL match the label. This measure evaluates source selection. Answer helpfulness requires separate human review.
 
+Replaying the same 50 questions against the Vercel deployment reproduced every citation and abstention from the PostgreSQL run, including the four errors. The deployment check also verifies each answer and source against the indexed passage.
+
 On the reference machine, 11 answers included a verified model span and 28 used the full evidence fallback. Warm, single-request in-process latency was 19.5 ms median and 88 ms p95, excluding startup and network time. Inference and latency vary across machines.
 
 **Failure analysis.** The system confused a bank notification with address verification, an advance booking with the length of a hold, and search updates with opening a missing mail search. It abstained on an indirect description of a temporary move. The next experiment would test a reranker on new held-out questions, since the correct topic was in the first three hits for every supported query.
@@ -49,6 +53,8 @@ On the reference machine, 11 answers included a verified model span and 28 used 
 docker build -t maildesk .
 docker run --rm -p 127.0.0.1:8000:8000 maildesk
 ```
+
+Open [the local demo](http://localhost:8000/) or [Swagger UI](http://localhost:8000/docs).
 
 ## Run with Python 3.12
 
@@ -72,6 +78,16 @@ python -m evaluation.run --backend memory
 ```
 
 The unit tests use local doubles. The integration tests require downloaded weights and exercise both backends. On pushes to main and pull requests, GitHub Actions runs lint, tests, the evaluation and a Docker smoke test. The evaluation job fails below 40 correct source or abstention decisions across the 50 cases.
+
+## Verify a deployment
+
+The [Vercel configuration](vercel.json) points to the FastAPI app and bundles the index. The model download script checks each file against its pinned hash. Vercel uses the in-memory index and runs inference on the CPU. No API keys are needed.
+
+From the repository root, use Python 3.12 with `httpx` installed to replay the 50 synthetic questions against your own deployment. This check makes one readiness request and 50 sequential POST requests. It exits with an error if the selected sources or abstentions differ from the saved report.
+
+```sh
+python -m evaluation.verify_deployment https://maildesk-api.vercel.app
+```
 
 ## Dependencies and sources
 
